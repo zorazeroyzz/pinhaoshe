@@ -1,0 +1,585 @@
+/**
+ * publish.wxss - Styles for the publish page
+ * Dark anime-themed UI with gradient accents
+ */
+
+/* ============================================
+   Page Layout
+   ============================================ */
+.publish-page {
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.publish-scroll {
+  flex: 1;
+  height: calc(100vh - 10rpx);
+}
+
+/* ============================================
+   Page Header (non-photographer)
+   ============================================ */
+.page-header {
+  padding: 40rpx 40rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 2rpx;
+}
+
+.page-subtitle {
+  font-size: 26rpx;
+  color: var(--text-muted);
+  margin-top: 8rpx;
+}
+
+/* ============================================
+   Photographer Mode Tabs
+   ============================================ */
+.publish-tabs {
+  display: flex;
+  padding: 24rpx 40rpx 0;
+  gap: 0;
+  background: linear-gradient(180deg, rgba(22, 33, 62, 0.6) 0%, transparent 100%);
+}
+
+.publish-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx 0 20rpx;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.publish-tab .tab-icon {
+  font-size: 36rpx;
+  margin-bottom: 8rpx;
+}
+
+.publish-tab .tab-label {
+  font-size: 28rpx;
+  color: var(--text-muted);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.publish-tab-active .tab-label {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.tab-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64rpx;
+  height: 6rpx;
+  border-radius: 3rpx;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+}
+
+/* ============================================
+   Form Sections
+   ============================================ */
+.form-content {
+  padding: 16rpx 32rpx;
+}
+
+.form-section {
+  margin-bottom: 40rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.section-hint {
+  font-size: 24rpx;
+  color: var(--text-muted);
+  margin-left: 16rpx;
+}
+
+.required-mark {
+  color: var(--primary) !important;
+  margin-left: 6rpx;
+  font-weight: 600;
+}
+
+/* ============================================
+   Image Grid Upload
+   ============================================ */
+.image-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.image-item {
+  width: calc((100% - 32rpx) / 3);
+  aspect-ratio: 1;
+  border-radius: 16rpx;
+  overflow: hidden;
+  position: relative;
+}
+
+.image-preview {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.image-remove {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.remove-icon {
+  font-size: 22rpx;
+  color: #ffffff;
+  line-height: 1;
+}
+
+/* Add photo button */
+.image-add {
+  background: var(--bg-input);
+  border: 2rpx dashed var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.image-add:active {
+  border-color: var(--primary);
+  background: rgba(233, 69, 96, 0.05);
+}
+
+.add-icon-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.add-icon {
+  font-size: 56rpx;
+  color: var(--text-muted);
+  line-height: 1;
+  font-weight: 300;
+}
+
+.add-text {
+  font-size: 22rpx;
+  color: var(--text-muted);
+}
+
+/* ============================================
+   Form Input Fields
+   ============================================ */
+.form-input {
+  background: var(--bg-input);
+  border: 2rpx solid var(--border-color);
+  border-radius: 16rpx;
+  padding: 24rpx 28rpx;
+  color: var(--text-primary);
+  font-size: 28rpx;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+}
+
+.form-input:focus {
+  border-color: var(--primary);
+}
+
+.mt-input {
+  margin-top: 16rpx;
+}
+
+.form-placeholder {
+  color: var(--text-muted);
+  font-size: 28rpx;
+}
+
+.form-textarea {
+  background: var(--bg-input);
+  border: 2rpx solid var(--border-color);
+  border-radius: 16rpx;
+  padding: 24rpx 28rpx;
+  color: var(--text-primary);
+  font-size: 28rpx;
+  width: 100%;
+  min-height: 180rpx;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+  line-height: 1.8;
+}
+
+.form-textarea:focus {
+  border-color: var(--primary);
+}
+
+.input-counter {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8rpx;
+}
+
+.counter-text {
+  font-size: 22rpx;
+  color: var(--text-muted);
+}
+
+/* ============================================
+   Preset Tags (IP series & service types)
+   ============================================ */
+.preset-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-bottom: 4rpx;
+}
+
+.preset-tag {
+  padding: 14rpx 28rpx;
+  border-radius: 32rpx;
+  background: var(--bg-input);
+  border: 2rpx solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.preset-tag-text {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  transition: color 0.3s ease;
+}
+
+.preset-tag-active {
+  background: rgba(233, 69, 96, 0.15);
+  border-color: rgba(233, 69, 96, 0.4);
+}
+
+.preset-tag-active .preset-tag-text {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+/* ============================================
+   Selected Tag Pills
+   ============================================ */
+.selected-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.tag-pill {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 10rpx 20rpx 10rpx 24rpx;
+  border-radius: 32rpx;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.18) 0%, rgba(233, 69, 96, 0.18) 100%);
+  border: 1rpx solid rgba(168, 85, 247, 0.3);
+}
+
+.tag-pill-text {
+  font-size: 24rpx;
+  color: var(--accent-purple);
+  font-weight: 500;
+}
+
+.tag-pill-remove {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tag-remove-icon {
+  font-size: 18rpx;
+  color: var(--text-muted);
+  line-height: 1;
+}
+
+/* Tag input row */
+.tag-input-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.tag-input {
+  flex: 1;
+}
+
+.tag-add-btn {
+  flex-shrink: 0;
+  padding: 24rpx 28rpx;
+  border-radius: 16rpx;
+  background: rgba(233, 69, 96, 0.12);
+  border: 2rpx solid rgba(233, 69, 96, 0.3);
+  transition: all 0.3s ease;
+}
+
+.tag-add-btn:active {
+  background: rgba(233, 69, 96, 0.25);
+}
+
+.tag-add-text {
+  font-size: 26rpx;
+  color: var(--primary);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ============================================
+   Price Input Row (Service mode)
+   ============================================ */
+.price-input-row {
+  display: flex;
+  align-items: center;
+  background: var(--bg-input);
+  border: 2rpx solid var(--border-color);
+  border-radius: 16rpx;
+  padding: 0 28rpx;
+  transition: border-color 0.3s ease;
+}
+
+.price-input-row:focus-within {
+  border-color: var(--primary);
+}
+
+.price-symbol {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--primary);
+  margin-right: 12rpx;
+}
+
+.price-input {
+  flex: 1;
+  border: none !important;
+  background: transparent !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.price-unit {
+  font-size: 26rpx;
+  color: var(--text-muted);
+  margin-left: 12rpx;
+}
+
+/* ============================================
+   City Picker
+   ============================================ */
+.picker-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-input);
+  border: 2rpx solid var(--border-color);
+  border-radius: 16rpx;
+  padding: 24rpx 28rpx;
+  color: var(--text-primary);
+  font-size: 28rpx;
+  transition: border-color 0.3s ease;
+}
+
+.picker-display:active {
+  border-color: var(--primary);
+}
+
+.picker-placeholder {
+  color: var(--text-muted);
+}
+
+.picker-arrow {
+  font-size: 24rpx;
+  color: var(--text-muted);
+}
+
+/* ============================================
+   Schedule Management Link
+   ============================================ */
+.schedule-link-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.12) 0%, rgba(6, 182, 212, 0.12) 100%);
+  border: 2rpx solid rgba(59, 130, 246, 0.25);
+  border-radius: 20rpx;
+  padding: 32rpx;
+  transition: all 0.3s ease;
+}
+
+.schedule-link-hover {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(6, 182, 212, 0.2) 100%);
+  border-color: rgba(59, 130, 246, 0.45);
+}
+
+.schedule-link-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.schedule-icon {
+  font-size: 48rpx;
+}
+
+.schedule-link-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.schedule-link-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--accent-blue);
+}
+
+.schedule-link-desc {
+  font-size: 24rpx;
+  color: var(--text-muted);
+}
+
+.schedule-arrow {
+  font-size: 28rpx;
+  color: var(--accent-blue);
+}
+
+/* ============================================
+   Submit Button
+   ============================================ */
+.submit-area {
+  padding: 24rpx 32rpx 16rpx;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 96rpx;
+  border-radius: 48rpx;
+  background: linear-gradient(135deg, #e94560 0%, #c23152 50%, #a855f7 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  box-shadow: 0 12rpx 36rpx rgba(233, 69, 96, 0.35);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.submit-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.12) 50%,
+    transparent 100%
+  );
+  animation: shimmer 2.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+.submit-btn::after {
+  border: none;
+}
+
+.submit-btn:active {
+  transform: scale(0.97);
+  box-shadow: 0 8rpx 24rpx rgba(233, 69, 96, 0.25);
+}
+
+.submit-btn-disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.submit-btn-disabled::before {
+  animation: none;
+}
+
+.submit-btn-text {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 4rpx;
+}
+
+/* ============================================
+   Bottom Safe Area
+   ============================================ */
+.safe-bottom {
+  height: calc(48rpx + env(safe-area-inset-bottom));
+}
+
+/* ============================================
+   Animation utilities
+   ============================================ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-section {
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+.form-section:nth-child(1) { animation-delay: 0.05s; }
+.form-section:nth-child(2) { animation-delay: 0.1s; }
+.form-section:nth-child(3) { animation-delay: 0.15s; }
+.form-section:nth-child(4) { animation-delay: 0.2s; }
+.form-section:nth-child(5) { animation-delay: 0.25s; }
+.form-section:nth-child(6) { animation-delay: 0.3s; }
+.form-section:nth-child(7) { animation-delay: 0.35s; }

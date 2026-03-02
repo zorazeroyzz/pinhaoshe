@@ -1,0 +1,430 @@
+<!--
+  publish.wxml - Publish page for 拼好摄 Mini Program
+  Supports two user roles:
+    - Coser / General User: publish photo works
+    - Photographer: publish works OR service listings
+-->
+<view class="publish-page">
+
+  <!-- Loading mask shown during submission -->
+  <view class="loading-mask" wx:if="{{isSubmitting}}">
+    <view class="loading-spinner"></view>
+  </view>
+
+  <!-- ========== Photographer Mode Tabs ========== -->
+  <view class="publish-tabs" wx:if="{{userRole === 'photographer'}}">
+    <view
+      class="publish-tab {{publishMode === 'work' ? 'publish-tab-active' : ''}}"
+      bindtap="switchPublishMode"
+      data-mode="work"
+    >
+      <text class="tab-icon">&#x1F4F8;</text>
+      <text class="tab-label">发布作品</text>
+      <view class="tab-indicator" wx:if="{{publishMode === 'work'}}"></view>
+    </view>
+    <view
+      class="publish-tab {{publishMode === 'service' ? 'publish-tab-active' : ''}}"
+      bindtap="switchPublishMode"
+      data-mode="service"
+    >
+      <text class="tab-icon">&#x1F4CB;</text>
+      <text class="tab-label">发布接单信息</text>
+      <view class="tab-indicator" wx:if="{{publishMode === 'service'}}"></view>
+    </view>
+  </view>
+
+  <!-- Page title for non-photographer users -->
+  <view class="page-header" wx:if="{{userRole !== 'photographer'}}">
+    <text class="page-title">发布作品</text>
+    <text class="page-subtitle">分享你的精彩瞬间</text>
+  </view>
+
+  <!-- Scrollable form area -->
+  <scroll-view scroll-y class="publish-scroll" enhanced show-scrollbar="{{false}}">
+
+    <!-- ========================================= -->
+    <!-- WORK PUBLISH FORM (Coser & Photographer)  -->
+    <!-- ========================================= -->
+    <view class="form-content" wx:if="{{publishMode === 'work'}}">
+
+      <!-- Image upload section -->
+      <view class="form-section">
+        <view class="section-header">
+          <text class="section-title">上传照片</text>
+          <text class="section-hint">{{imageList.length}}/{{maxImageCount}}</text>
+        </view>
+        <view class="image-grid">
+          <!-- Uploaded images -->
+          <view
+            class="image-item"
+            wx:for="{{imageList}}"
+            wx:key="index"
+          >
+            <image
+              class="image-preview"
+              src="{{item}}"
+              mode="aspectFill"
+              bindtap="previewImage"
+              data-index="{{index}}"
+            />
+            <view
+              class="image-remove"
+              catchtap="removeImage"
+              data-index="{{index}}"
+            >
+              <text class="remove-icon">&#x2715;</text>
+            </view>
+          </view>
+          <!-- Add button -->
+          <view
+            class="image-item image-add"
+            wx:if="{{imageList.length < maxImageCount}}"
+            bindtap="chooseImage"
+          >
+            <view class="add-icon-wrapper">
+              <text class="add-icon">+</text>
+              <text class="add-text">添加照片</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- Title input -->
+      <view class="form-section">
+        <view class="section-header">
+          <text class="section-title">作品标题</text>
+          <text class="section-hint required-mark">*</text>
+        </view>
+        <input
+          class="form-input"
+          type="text"
+          maxlength="50"
+          placeholder="给你的作品起个名字吧"
+          placeholder-class="form-placeholder"
+          value="{{title}}"
+          bindinput="onTitleInput"
+        />
+        <view class="input-counter">
+          <text class="counter-text">{{title.length}}/50</text>
+        </view>
+      </view>
+
+      <!-- Description textarea -->
+      <view class="form-section">
+        <view class="section-header">
+          <text class="section-title">作品描述</text>
+        </view>
+        <textarea
+          class="form-textarea"
+          maxlength="500"
+          placeholder="描述一下你的作品、拍摄故事..."
+          placeholder-class="form-placeholder"
+          value="{{description}}"
+          bindinput="onDescInput"
+          auto-height
+        />
+        <view class="input-counter">
+          <text class="counter-text">{{description.length}}/500</text>
+        </view>
+      </view>
+
+      <!-- Character & Series tags -->
+      <view class="form-section">
+        <view class="section-header">
+          <text class="section-title">角色名称</text>
+        </view>
+        <input
+          class="form-input"
+          type="text"
+          maxlength="30"
+          placeholder="如：雷电将军、银狼"
+          placeholder-class="form-placeholder"
+          value="{{characterName}}"
+          bindinput="onCharacterInput"
+        />
+      </view>
+
+      <view class="form-section">
+        <view class="section-header">
+          <text class="section-title">作品/IP</text>
+        </view>
+        <!-- Preset IP tags -->
+        <view class="preset-tags">
+          <view
+            class="preset-tag {{seriesName === item ? 'preset-tag-active' : ''}}"
+            wx:for="{{presetSeries}}"
+            wx:key="index"
+            bindtap="selectPresetSeries"
+            data-series="{{item}}"
+          >
+            <text class="preset-tag-text">{{item}}</text>
+          </view>
+        </view>
+        <input
+          class="form-input mt-input"
+          type="text"
+          maxlength="30"
+          placeholder="或输入其他作品/IP名称"
+          placeholder-class="form-placeholder"
+          value="{{seriesName}}"
+          bindinput="onSeriesInput"
+        />
+      </view>
+
+      <!-- Custom tags section -->
+      <view class="form-section">
+        <view class="section-header">
+          <text class="section-title">标签</text>
+          <text class="section-hint">添加标签让更多人发现你</text>
+        </view>
+
+        <!-- Selected tags display -->
+        <view class="selected-tags" wx:if="{{tags.length > 0}}">
+          <view
+            class="tag-pill"
+            wx:for="{{tags}}"
+            wx:key="index"
+          >
+            <text class="tag-pill-text">{{item}}</text>
+            <view class="tag-pill-remove" catchtap="removeTag" data-index="{{index}}">
+              <text class="tag-remove-icon">&#x2715;</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- Tag input with add button -->
+        <view class="tag-input-row">
+          <input
+            class="form-input tag-input"
+            type="text"
+            maxlength="20"
+            placeholder="输入自定义标签"
+            placeholder-class="form-placeholder"
+            value="{{customTagInput}}"
+            bindinput="onCustomTagInput"
+            bindconfirm="addCustomTag"
+          />
+          <view class="tag-add-btn" bindtap="addCustomTag">
+            <text class="tag-add-text">+ 添加</text>
+          </view>
+        </view>
+      </view>
+
+    </view>
+
+    <!-- ============================================ -->
+    <!-- SERVICE PUBLISH FORM (Photographer only)     -->
+    <!-- ============================================ -->
+    <view class="form-content" wx:if="{{publishMode === 'service'}}">
+
+      <!-- Service title -->
+      <view class="form-section">
+        <view class="section-header">
+          <text class="section-title">服务标题</text>
+          <text class="section-hint required-mark">*</text>
+        </view>
+        <input
+          class="form-input"
+          type="text"
+          maxlength="40"
+          placeholder="如：Cosplay棚拍、外景写真"
+          placeholder-class="form-placeholder"
+          value="{{serviceTitle}}"
+          bindinput="onServiceTitleInput"
+        />
+        <view class="input-counter">
+          <text class="counter-text">{{serviceTitle.length}}/40</text>
+        </view>
+      </view>
+
+      <!-- Price input -->
+      <view class="form-section">
+        <view class="section-header">
+          <text class="section-title">价格（每组）</text>
+          <text class="section-hint required-mark">*</text>
+        </view>
+        <view class="price-input-row">
+          <text class="price-symbol">&#x00A5;</text>
+          <input
+            class="form-input price-input"
+            type="digit"
+            maxlength="8"
+            placeholder="输入价格"
+            placeholder-class="form-placeholder"
+            value="{{servicePrice}}"
+            bindinput="onServicePriceInput"
+          />
+          <text class="price-unit">/组</text>
+        </view>
+      </view>
+
+      <!-- City / Location picker -->
+      <view class="form-section">
+        <view class="section-header">
+          <text class="section-title">服务城市</text>
+          <text class="section-hint required-mark">*</text>
+        </view>
+        <picker
+          mode="region"
+          bindchange="onCityChange"
+          value="{{cityValue}}"
+        >
+          <view class="picker-display {{serviceCity ? '' : 'picker-placeholder'}}">
+            <text>{{serviceCity || '选择城市'}}</text>
+            <text class="picker-arrow">&#x276F;</text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- Service description -->
+      <view class="form-section">
+        <view class="section-header">
+          <text class="section-title">服务描述</text>
+          <text class="section-hint required-mark">*</text>
+        </view>
+        <textarea
+          class="form-textarea"
+          maxlength="800"
+          placeholder="详细描述你的服务内容、拍摄风格、包含内容等..."
+          placeholder-class="form-placeholder"
+          value="{{serviceDesc}}"
+          bindinput="onServiceDescInput"
+          auto-height
+        />
+        <view class="input-counter">
+          <text class="counter-text">{{serviceDesc.length}}/800</text>
+        </view>
+      </view>
+
+      <!-- Sample photos upload -->
+      <view class="form-section">
+        <view class="section-header">
+          <text class="section-title">样片展示</text>
+          <text class="section-hint">{{sampleImages.length}}/{{maxSampleCount}}</text>
+        </view>
+        <view class="image-grid">
+          <view
+            class="image-item"
+            wx:for="{{sampleImages}}"
+            wx:key="index"
+          >
+            <image
+              class="image-preview"
+              src="{{item}}"
+              mode="aspectFill"
+              bindtap="previewSampleImage"
+              data-index="{{index}}"
+            />
+            <view
+              class="image-remove"
+              catchtap="removeSampleImage"
+              data-index="{{index}}"
+            >
+              <text class="remove-icon">&#x2715;</text>
+            </view>
+          </view>
+          <view
+            class="image-item image-add"
+            wx:if="{{sampleImages.length < maxSampleCount}}"
+            bindtap="chooseSampleImage"
+          >
+            <view class="add-icon-wrapper">
+              <text class="add-icon">+</text>
+              <text class="add-text">添加样片</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- Service type tags -->
+      <view class="form-section">
+        <view class="section-header">
+          <text class="section-title">服务标签</text>
+          <text class="section-hint">选择或自定义标签</text>
+        </view>
+
+        <!-- Preset service type tags -->
+        <view class="preset-tags">
+          <view
+            class="preset-tag {{serviceTags.indexOf(item) !== -1 ? 'preset-tag-active' : ''}}"
+            wx:for="{{presetServiceTags}}"
+            wx:key="index"
+            bindtap="toggleServiceTag"
+            data-tag="{{item}}"
+          >
+            <text class="preset-tag-text">{{item}}</text>
+          </view>
+        </view>
+
+        <!-- Selected custom service tags -->
+        <view class="selected-tags" wx:if="{{serviceTags.length > 0}}">
+          <view
+            class="tag-pill"
+            wx:for="{{serviceTags}}"
+            wx:key="index"
+            wx:if="{{presetServiceTags.indexOf(item) === -1}}"
+          >
+            <text class="tag-pill-text">{{item}}</text>
+            <view class="tag-pill-remove" catchtap="removeServiceTag" data-index="{{index}}">
+              <text class="tag-remove-icon">&#x2715;</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- Custom service tag input -->
+        <view class="tag-input-row">
+          <input
+            class="form-input tag-input"
+            type="text"
+            maxlength="20"
+            placeholder="输入自定义服务标签"
+            placeholder-class="form-placeholder"
+            value="{{serviceTagInput}}"
+            bindinput="onServiceTagInput"
+            bindconfirm="addServiceTag"
+          />
+          <view class="tag-add-btn" bindtap="addServiceTag">
+            <text class="tag-add-text">+ 添加</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- Schedule management link -->
+      <view class="form-section">
+        <navigator
+          class="schedule-link-card"
+          url="/pages/my-schedule/my-schedule"
+          hover-class="schedule-link-hover"
+        >
+          <view class="schedule-link-left">
+            <text class="schedule-icon">&#x1F4C5;</text>
+            <view class="schedule-link-text">
+              <text class="schedule-link-title">管理时间表</text>
+              <text class="schedule-link-desc">设置你的可约时间段和价格</text>
+            </view>
+          </view>
+          <text class="schedule-arrow">&#x276F;</text>
+        </navigator>
+      </view>
+
+    </view>
+
+    <!-- ========== Submit Button ========== -->
+    <view class="submit-area">
+      <button
+        class="submit-btn {{isSubmitting ? 'submit-btn-disabled' : ''}}"
+        bindtap="handleSubmit"
+        disabled="{{isSubmitting}}"
+      >
+        <text class="submit-btn-text">
+          {{publishMode === 'service' ? '发布接单信息' : '发布作品'}}
+        </text>
+      </button>
+    </view>
+
+    <!-- Bottom safe area padding -->
+    <view class="safe-bottom"></view>
+
+  </scroll-view>
+
+</view>

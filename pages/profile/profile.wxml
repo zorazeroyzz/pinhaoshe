@@ -1,0 +1,162 @@
+<!--
+  Profile / Personal Center Page
+  "拼好摄" WeChat Mini Program
+  Dark anime-themed UI with role-based dynamic content
+-->
+<view class="page-container">
+
+  <!-- ==================== Header Section ==================== -->
+  <view class="header">
+    <view class="header-bg"></view>
+
+    <!-- Not logged in state -->
+    <block wx:if="{{!isLoggedIn}}">
+      <view class="user-info" bindtap="goLogin">
+        <view class="avatar-wrapper">
+          <image class="avatar" src="/images/default-avatar.png" mode="aspectFill" />
+          <view class="avatar-placeholder-text">点击登录</view>
+        </view>
+      </view>
+    </block>
+
+    <!-- Logged in state -->
+    <block wx:else>
+      <view class="user-info">
+        <!-- Avatar -->
+        <view class="avatar-wrapper">
+          <image
+            class="avatar"
+            src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}"
+            mode="aspectFill"
+          />
+        </view>
+
+        <!-- User details -->
+        <view class="user-details">
+          <view class="nickname-row">
+            <text class="nickname">{{userInfo.nickname || '拼好摄用户'}}</text>
+            <view class="role-badge role-{{userInfo.role || 'user'}}">
+              <text class="role-text">{{roleLabel}}</text>
+            </view>
+          </view>
+          <text class="phone" wx:if="{{maskedPhone}}">{{maskedPhone}}</text>
+        </view>
+
+        <!-- Edit profile button -->
+        <view class="edit-btn" bindtap="goEditProfile">
+          <text class="edit-btn-text">编辑资料</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- ==================== Stats Row ==================== -->
+  <view class="stats-card" wx:if="{{isLoggedIn}}">
+    <view class="stat-item" wx:for="{{statsConfig}}" wx:key="label">
+      <text class="stat-value">{{item.value}}</text>
+      <text class="stat-label">{{item.label}}</text>
+    </view>
+  </view>
+
+  <!-- ==================== Primary Menu Group ==================== -->
+  <view class="menu-card">
+    <view class="menu-card-inner">
+      <!-- My Orders -->
+      <view class="menu-item" bindtap="goMyOrders" hover-class="menu-item-hover">
+        <view class="menu-item-left">
+          <text class="menu-icon">&#x1F4CB;</text>
+          <text class="menu-text">我的订单</text>
+        </view>
+        <text class="menu-arrow">&#x203A;</text>
+      </view>
+
+      <!-- My Works -->
+      <view class="menu-item" bindtap="onComingSoon" hover-class="menu-item-hover">
+        <view class="menu-item-left">
+          <text class="menu-icon">&#x1F4F7;</text>
+          <text class="menu-text">我的作品</text>
+        </view>
+        <text class="menu-arrow">&#x203A;</text>
+      </view>
+
+      <!-- My Favorites -->
+      <view class="menu-item" bindtap="onComingSoon" hover-class="menu-item-hover">
+        <view class="menu-item-left">
+          <text class="menu-icon">&#x2B50;</text>
+          <text class="menu-text">我的收藏</text>
+        </view>
+        <text class="menu-arrow">&#x203A;</text>
+      </view>
+
+      <!-- Photographer-only: Manage Schedule -->
+      <view
+        class="menu-item"
+        wx:if="{{userInfo.role === 'photographer'}}"
+        bindtap="goMySchedule"
+        hover-class="menu-item-hover"
+      >
+        <view class="menu-item-left">
+          <text class="menu-icon">&#x1F4C5;</text>
+          <text class="menu-text">管理时间表</text>
+        </view>
+        <text class="menu-arrow">&#x203A;</text>
+      </view>
+
+      <!-- Photographer-only: Order Settings -->
+      <view
+        class="menu-item menu-item-last"
+        wx:if="{{userInfo.role === 'photographer'}}"
+        bindtap="onComingSoon"
+        hover-class="menu-item-hover"
+      >
+        <view class="menu-item-left">
+          <text class="menu-icon">&#x2699;&#xFE0F;</text>
+          <text class="menu-text">接单设置</text>
+        </view>
+        <text class="menu-arrow">&#x203A;</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== Secondary Menu Group ==================== -->
+  <view class="menu-card">
+    <view class="menu-card-inner">
+      <!-- Feedback -->
+      <view class="menu-item" bindtap="onComingSoon" hover-class="menu-item-hover">
+        <view class="menu-item-left">
+          <text class="menu-icon">&#x1F4AC;</text>
+          <text class="menu-text">意见反馈</text>
+        </view>
+        <text class="menu-arrow">&#x203A;</text>
+      </view>
+
+      <!-- About Us -->
+      <view class="menu-item" bindtap="onComingSoon" hover-class="menu-item-hover">
+        <view class="menu-item-left">
+          <text class="menu-icon">&#x2139;&#xFE0F;</text>
+          <text class="menu-text">关于我们</text>
+        </view>
+        <text class="menu-arrow">&#x203A;</text>
+      </view>
+
+      <!-- User Agreement -->
+      <view class="menu-item menu-item-last" bindtap="onComingSoon" hover-class="menu-item-hover">
+        <view class="menu-item-left">
+          <text class="menu-icon">&#x1F4C4;</text>
+          <text class="menu-text">用户协议</text>
+        </view>
+        <text class="menu-arrow">&#x203A;</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== Logout Button ==================== -->
+  <view class="logout-section" wx:if="{{isLoggedIn}}">
+    <view class="logout-btn" bindtap="handleLogout" hover-class="logout-btn-hover">
+      <text class="logout-btn-text">退出登录</text>
+    </view>
+  </view>
+
+  <!-- Bottom safe area spacing -->
+  <view class="bottom-spacer"></view>
+</view>

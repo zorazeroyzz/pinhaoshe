@@ -1,0 +1,536 @@
+/**
+ * Edit Profile Page Styles
+ * "拼好摄" WeChat Mini Program
+ * Dark anime-themed UI
+ * Primary palette: bg #0f0f1a, cards #16213e, accent #e94560
+ */
+
+/* ============================================================
+   Page Container
+   ============================================================ */
+.page-container {
+  min-height: 100vh;
+  background-color: #0f0f1a;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.page-content {
+  padding: 24rpx 24rpx 0;
+}
+
+/* ============================================================
+   Avatar Section
+   ============================================================ */
+.avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx 0 40rpx;
+}
+
+.avatar-container {
+  position: relative;
+  width: 176rpx;
+  height: 176rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4rpx solid rgba(233, 69, 96, 0.5);
+  box-shadow: 0 8rpx 40rpx rgba(233, 69, 96, 0.2);
+}
+
+.avatar-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: #1a1a2e;
+}
+
+/* Camera overlay on hover */
+.avatar-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60rpx;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Pure CSS camera icon */
+.camera-icon {
+  position: relative;
+  width: 32rpx;
+  height: 22rpx;
+}
+
+.camera-body {
+  width: 32rpx;
+  height: 22rpx;
+  border: 2rpx solid #ffffff;
+  border-radius: 4rpx;
+  position: relative;
+}
+
+.camera-body::before {
+  content: '';
+  position: absolute;
+  top: -8rpx;
+  left: 8rpx;
+  width: 14rpx;
+  height: 6rpx;
+  background: transparent;
+  border: 2rpx solid #ffffff;
+  border-bottom: none;
+  border-radius: 3rpx 3rpx 0 0;
+}
+
+.camera-lens {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12rpx;
+  height: 12rpx;
+  border: 2rpx solid #ffffff;
+  border-radius: 50%;
+}
+
+.avatar-hint {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ============================================================
+   Form Card (shared container for field groups)
+   ============================================================ */
+.form-card {
+  background: linear-gradient(135deg, #16213e 0%, #1a2744 100%);
+  border-radius: 24rpx;
+  padding: 0 32rpx;
+  margin-bottom: 24rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================================
+   Field Row (horizontal label + input layout)
+   ============================================================ */
+.field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx 0;
+  min-height: 48rpx;
+}
+
+.field-label {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+  flex-shrink: 0;
+  width: 140rpx;
+}
+
+.field-input {
+  flex: 1;
+  text-align: right;
+  font-size: 28rpx;
+  color: #ffffff;
+  background: transparent;
+  height: 48rpx;
+  line-height: 48rpx;
+}
+
+.field-placeholder {
+  color: rgba(255, 255, 255, 0.25);
+  font-size: 28rpx;
+}
+
+/* Divider between fields inside one card */
+.field-divider {
+  height: 1rpx;
+  background: rgba(255, 255, 255, 0.06);
+  margin: 0;
+}
+
+/* ============================================================
+   Read-only Field Styles
+   ============================================================ */
+.field-readonly-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12rpx;
+}
+
+.field-readonly {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 2rpx;
+}
+
+.lock-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36rpx;
+  height: 36rpx;
+  opacity: 0.35;
+}
+
+.lock-icon-text {
+  font-size: 22rpx;
+  line-height: 1;
+}
+
+/* ============================================================
+   Role Chip (inline badge in read-only row)
+   ============================================================ */
+.role-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rpx 20rpx;
+  border-radius: 20rpx;
+}
+
+.role-chip-photographer {
+  background: linear-gradient(135deg, #e94560, #c23152);
+}
+
+.role-chip-coser {
+  background: linear-gradient(135deg, #a855f7, #7c3aed);
+}
+
+.role-chip-user {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+}
+
+.role-chip-text {
+  font-size: 22rpx;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.role-chip-user .role-chip-text {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ============================================================
+   Column Layout Fields (Bio, Tags)
+   ============================================================ */
+.field-col {
+  padding: 32rpx 0;
+}
+
+.field-row-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+/* ============================================================
+   Bio Textarea
+   ============================================================ */
+.field-textarea {
+  width: 100%;
+  min-height: 180rpx;
+  font-size: 28rpx;
+  color: #ffffff;
+  background: #1e2d4a;
+  border: 2rpx solid rgba(255, 255, 255, 0.08);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-sizing: border-box;
+  line-height: 1.6;
+  transition: border-color 0.2s ease;
+}
+
+.field-textarea:focus {
+  border-color: rgba(233, 69, 96, 0.5);
+}
+
+/* Character counter */
+.char-count {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.char-count-limit {
+  color: #e94560;
+}
+
+/* ============================================================
+   Tag Pills
+   ============================================================ */
+.tag-count {
+  font-size: 24rpx;
+  color: rgba(233, 69, 96, 0.7);
+}
+
+/* Selected tags container */
+.tags-selected {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-bottom: 8rpx;
+}
+
+.tags-empty-hint {
+  padding: 16rpx 0;
+  margin-bottom: 8rpx;
+}
+
+.tags-empty-text {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.25);
+}
+
+/* Tag pill base */
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 12rpx 24rpx;
+  border-radius: 32rpx;
+  font-size: 24rpx;
+  transition: all 0.2s ease;
+}
+
+/* Filled style (selected tags) */
+.tag-pill-filled {
+  background: linear-gradient(135deg, rgba(233, 69, 96, 0.25) 0%, rgba(194, 49, 82, 0.25) 100%);
+  border: 1rpx solid rgba(233, 69, 96, 0.5);
+}
+
+.tag-pill-filled .tag-pill-text {
+  color: #ff8fa3;
+}
+
+.tag-pill-remove {
+  margin-left: 8rpx;
+  font-size: 28rpx;
+  color: rgba(233, 69, 96, 0.7);
+  line-height: 1;
+  font-weight: 600;
+}
+
+.tag-pill-filled:active {
+  opacity: 0.7;
+}
+
+/* Outline style (suggestion tags) */
+.tag-pill-outline {
+  background: transparent;
+  border: 1rpx solid rgba(255, 255, 255, 0.15);
+}
+
+.tag-pill-outline .tag-pill-text {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.tag-pill-add {
+  margin-left: 6rpx;
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.35);
+  line-height: 1;
+  font-weight: 500;
+}
+
+.tag-pill-outline:active {
+  border-color: rgba(233, 69, 96, 0.4);
+  background: rgba(233, 69, 96, 0.08);
+}
+
+/* Outline tag already selected state */
+.tag-pill-outline-selected {
+  border-color: rgba(233, 69, 96, 0.5);
+  background: rgba(233, 69, 96, 0.1);
+}
+
+.tag-pill-outline-selected .tag-pill-text {
+  color: #e94560;
+}
+
+.tag-pill-outline-selected .tag-pill-add {
+  color: #e94560;
+}
+
+/* Divider between selected and suggestions */
+.tags-divider {
+  height: 1rpx;
+  background: rgba(255, 255, 255, 0.06);
+  margin: 20rpx 0;
+}
+
+/* Suggestion section label */
+.tags-suggestion-label {
+  margin-bottom: 16rpx;
+}
+
+.suggestion-label-text {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* Suggestion tags grid */
+.tags-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+/* ============================================================
+   Custom Tag Input Row
+   ============================================================ */
+.custom-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 8rpx;
+}
+
+.custom-tag-input {
+  flex: 1;
+  height: 68rpx;
+  line-height: 68rpx;
+  font-size: 26rpx;
+  color: #ffffff;
+  background: #1e2d4a;
+  border: 2rpx solid rgba(255, 255, 255, 0.08);
+  border-radius: 34rpx;
+  padding: 0 28rpx;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.custom-tag-input:focus {
+  border-color: rgba(233, 69, 96, 0.5);
+}
+
+.custom-tag-btn {
+  flex-shrink: 0;
+  height: 68rpx;
+  line-height: 68rpx;
+  padding: 0 32rpx;
+  background: linear-gradient(135deg, #e94560 0%, #c23152 100%);
+  border-radius: 34rpx;
+  text-align: center;
+  transition: opacity 0.2s ease;
+}
+
+.custom-tag-btn:active {
+  opacity: 0.8;
+}
+
+.custom-tag-btn-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.custom-tag-btn-text {
+  font-size: 26rpx;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* ============================================================
+   Fixed Save Bar at Bottom
+   ============================================================ */
+.save-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 15, 26, 0) 0%,
+    rgba(15, 15, 26, 0.9) 30%,
+    #0f0f1a 50%
+  );
+  padding: 24rpx 32rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+}
+
+.save-bar-inner {
+  max-width: 100%;
+}
+
+.save-btn {
+  width: 100%;
+  height: 96rpx;
+  line-height: 96rpx;
+  background: linear-gradient(135deg, #e94560 0%, #c23152 100%);
+  border: none;
+  border-radius: 48rpx;
+  text-align: center;
+  box-shadow: 0 12rpx 36rpx rgba(233, 69, 96, 0.4);
+  transition: all 0.2s ease;
+  padding: 0;
+  margin: 0;
+}
+
+.save-btn::after {
+  border: none;
+}
+
+.save-btn-hover {
+  transform: scale(0.97);
+  opacity: 0.9;
+  box-shadow: 0 6rpx 20rpx rgba(233, 69, 96, 0.3);
+}
+
+.save-btn-disabled {
+  opacity: 0.6;
+  box-shadow: 0 6rpx 20rpx rgba(233, 69, 96, 0.2);
+}
+
+.save-btn-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 4rpx;
+}
+
+/* Bottom spacer to avoid content hidden behind the fixed bar */
+.bottom-spacer {
+  height: 180rpx;
+}
+
+/* ============================================================
+   Loading Overlay (reuses global .loading-mask / .loading-spinner)
+   ============================================================ */
+.loading-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 15, 26, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.loading-spinner {
+  width: 64rpx;
+  height: 64rpx;
+  border: 4rpx solid rgba(233, 69, 96, 0.2);
+  border-top-color: #e94560;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

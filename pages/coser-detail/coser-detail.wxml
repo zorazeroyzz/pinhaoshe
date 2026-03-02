@@ -1,0 +1,178 @@
+<!--
+  pages/coser-detail/coser-detail.wxml
+  Coser profile detail page template
+  Displays cover banner, profile card, stats, bio, tags, photo gallery, and action bar
+-->
+
+<!-- Loading state -->
+<view class="loading-mask" wx:if="{{loading}}">
+  <view class="loading-spinner"></view>
+</view>
+
+<!-- Main content wrapper -->
+<view class="container" wx:if="{{coser && !loading}}">
+
+  <!-- ===== 1. Cover Banner with Gradient Overlay ===== -->
+  <view class="cover-banner">
+    <image
+      class="cover-image"
+      src="{{coser.cover}}"
+      mode="aspectFill"
+      lazy-load
+    />
+    <view class="cover-gradient"></view>
+  </view>
+
+  <!-- ===== 2. Profile Card (overlaps cover) ===== -->
+  <view class="profile-card">
+    <!-- Centered avatar with decorative ring -->
+    <view class="avatar-wrapper">
+      <image
+        class="profile-avatar avatar"
+        src="{{coser.avatar}}"
+        mode="aspectFill"
+      />
+    </view>
+
+    <!-- Name and city -->
+    <view class="profile-name">{{coser.name}}</view>
+    <view class="profile-city">
+      <text class="city-icon">&#xe600;</text>
+      <text>{{coser.city}}</text>
+    </view>
+
+    <!-- ===== 3. Stats Row: Followers | Likes | Photos ===== -->
+    <view class="stats-row">
+      <view class="stat-item">
+        <view class="stat-value">{{coser.followersFormatted}}</view>
+        <view class="stat-label">粉丝</view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <view class="stat-value">{{coser.likeCountFormatted}}</view>
+        <view class="stat-label">获赞</view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <view class="stat-value">{{coser.photoCountFormatted}}</view>
+        <view class="stat-label">作品</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Scrollable content area -->
+  <view class="page-body">
+
+    <!-- ===== 4. Bio Section ===== -->
+    <view class="section-card bio-card">
+      <view class="section-title">
+        <text class="title-accent">|</text>
+        <text>个人简介</text>
+      </view>
+      <view class="bio-text">{{coser.description}}</view>
+    </view>
+
+    <!-- ===== 5. Tags Section ===== -->
+    <view class="section-card tags-card" wx:if="{{coser.tags && coser.tags.length > 0}}">
+      <view class="section-title">
+        <text class="title-accent">|</text>
+        <text>擅长领域</text>
+      </view>
+      <view class="tags-container">
+        <view
+          class="tag-pill tag-pill-{{index % 4}}"
+          wx:for="{{coser.tags}}"
+          wx:key="*this"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <!-- ===== 6. Photo Gallery ===== -->
+    <view class="section-card gallery-card">
+      <view class="section-title">
+        <text class="title-accent">|</text>
+        <text>作品集</text>
+        <text class="photo-count-badge">{{coser.photoCount}}</text>
+      </view>
+
+      <!-- Empty state -->
+      <view class="empty-state" wx:if="{{!coser.photos || coser.photos.length === 0}}">
+        <text class="icon">📷</text>
+        <text class="text">暂无作品</text>
+      </view>
+
+      <!-- Photo grid (2-column layout) -->
+      <view class="photo-grid" wx:else>
+        <view
+          class="photo-item"
+          wx:for="{{coser.photos}}"
+          wx:key="id"
+          bindtap="onPreviewPhoto"
+          data-url="{{item.url}}"
+        >
+          <!-- Photo image -->
+          <view class="photo-image-wrapper">
+            <image
+              class="photo-image"
+              src="{{item.url}}"
+              mode="aspectFill"
+              lazy-load
+            />
+            <!-- Like badge overlay on image -->
+            <view class="photo-like-badge">
+              <text class="heart-icon">♥</text>
+              <text>{{item.likesFormatted}}</text>
+            </view>
+          </view>
+
+          <!-- Photo info below image -->
+          <view class="photo-info">
+            <view class="photo-title">{{item.title}}</view>
+            <view class="photo-meta" wx:if="{{item.character}}">
+              <text class="character-name">{{item.character}}</text>
+              <text class="series-name" wx:if="{{item.series}}">· {{item.series}}</text>
+            </view>
+            <view class="photo-meta" wx:elif="{{item.series}}">
+              <text class="series-name">{{item.series}}</text>
+            </view>
+            <view class="photo-time">{{item.timeAgo}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- ===== 7. Bottom Action Bar ===== -->
+  <view class="bottom-bar">
+    <view class="bottom-bar-inner">
+      <!-- Follow toggle button -->
+      <button
+        class="action-btn {{isFollowing ? 'btn-followed' : 'btn-follow'}}"
+        bindtap="onToggleFollow"
+      >
+        <text>{{isFollowing ? '已关注' : '关注'}}</text>
+      </button>
+
+      <!-- Direct message button -->
+      <button
+        class="action-btn btn-message"
+        bindtap="onSendMessage"
+      >
+        <text>私信</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- Spacer to prevent content from being hidden behind bottom bar -->
+  <view class="bottom-spacer"></view>
+
+</view>
+
+<!-- Error / not-found state -->
+<view class="empty-state" wx:if="{{!coser && !loading}}" style="padding-top: 300rpx;">
+  <text class="icon">😵</text>
+  <text class="text">找不到该Coser</text>
+</view>

@@ -1,0 +1,588 @@
+/**
+ * pages/photographer-detail/photographer-detail.wxss
+ * Styles for the Photographer Detail page.
+ * Dark anime-themed UI with accent color #e94560.
+ */
+
+/* ============================================================
+   Page Container
+   ============================================================ */
+
+.container {
+  min-height: 100vh;
+  background-color: #0f0f1a;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ============================================================
+   1. Cover Area
+   ============================================================ */
+
+.cover-area {
+  position: relative;
+  width: 100%;
+  height: 480rpx;
+  overflow: hidden;
+}
+
+.cover-image {
+  width: 100%;
+  height: 100%;
+}
+
+/* Gradient overlay from transparent to dark at the bottom */
+.cover-gradient {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 240rpx;
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 15, 26, 0) 0%,
+    rgba(15, 15, 26, 0.6) 50%,
+    rgba(15, 15, 26, 1) 100%
+  );
+}
+
+.cover-info {
+  position: absolute;
+  left: 32rpx;
+  bottom: 32rpx;
+  z-index: 2;
+}
+
+.cover-name {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.6);
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.cover-city-row {
+  display: flex;
+  align-items: center;
+}
+
+.cover-city-icon {
+  font-size: 24rpx;
+  margin-right: 6rpx;
+}
+
+.cover-city {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ============================================================
+   2. Profile Section
+   ============================================================ */
+
+.section {
+  padding: 24rpx 32rpx;
+}
+
+.profile-section {
+  padding-top: 16rpx;
+}
+
+.profile-row {
+  display: flex;
+  align-items: center;
+}
+
+.profile-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid #e94560;
+  flex-shrink: 0;
+}
+
+.profile-info {
+  margin-left: 24rpx;
+  flex: 1;
+  overflow: hidden;
+}
+
+.profile-name {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #ffffff;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.profile-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+}
+
+.rating-stars {
+  font-size: 24rpx;
+  color: #ffd700;
+  margin-right: 6rpx;
+}
+
+.rating-score {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #ffd700;
+}
+
+.meta-divider {
+  width: 2rpx;
+  height: 24rpx;
+  background-color: rgba(255, 255, 255, 0.2);
+  margin: 0 16rpx;
+}
+
+.profile-orders {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.profile-city {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ============================================================
+   3. Tags Section
+   ============================================================ */
+
+.tags-section {
+  padding-top: 8rpx;
+  padding-bottom: 8rpx;
+}
+
+.tags-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8rpx 24rpx;
+  border-radius: 100rpx;
+  background-color: rgba(233, 69, 96, 0.15);
+  border: 1rpx solid rgba(233, 69, 96, 0.3);
+}
+
+.tag-pill--specialty {
+  background-color: rgba(106, 76, 224, 0.15);
+  border-color: rgba(106, 76, 224, 0.3);
+}
+
+.tag-pill--specialty .tag-text {
+  color: #a78bfa;
+}
+
+.tag-text {
+  font-size: 22rpx;
+  color: #e94560;
+}
+
+/* ============================================================
+   Shared Card Styles
+   ============================================================ */
+
+.card {
+  background-color: #16213e;
+  border-radius: 20rpx;
+  margin: 12rpx 32rpx;
+  padding: 28rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-indicator {
+  width: 6rpx;
+  height: 32rpx;
+  border-radius: 3rpx;
+  background: linear-gradient(180deg, #e94560 0%, #a83279 100%);
+  margin-right: 14rpx;
+  flex-shrink: 0;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.section-count {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.45);
+  margin-left: auto;
+}
+
+/* ============================================================
+   4. About Section
+   ============================================================ */
+
+.about-text {
+  font-size: 26rpx;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ============================================================
+   5. Portfolio Section
+   ============================================================ */
+
+.portfolio-section {
+  padding-right: 0;
+}
+
+.portfolio-scroll {
+  width: 100%;
+}
+
+.portfolio-inner {
+  display: flex;
+  padding-right: 32rpx;
+}
+
+.portfolio-item {
+  flex-shrink: 0;
+  width: 280rpx;
+  height: 360rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-right: 16rpx;
+  position: relative;
+}
+
+.portfolio-item:first-child {
+  margin-left: 0;
+}
+
+.portfolio-item--active {
+  opacity: 0.85;
+  transform: scale(0.98);
+}
+
+.portfolio-image {
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================================
+   6. Service & Pricing Section
+   ============================================================ */
+
+.service-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.service-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.06);
+}
+
+.service-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.service-item:first-child {
+  padding-top: 0;
+}
+
+.service-info {
+  flex: 1;
+  overflow: hidden;
+  margin-right: 20rpx;
+}
+
+.service-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #ffffff;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.service-desc {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.45);
+  display: block;
+}
+
+.service-price-col {
+  display: flex;
+  align-items: baseline;
+  flex-shrink: 0;
+}
+
+.service-price {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #e94560;
+}
+
+.service-unit {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.45);
+  margin-left: 4rpx;
+}
+
+/* ============================================================
+   7. Schedule Preview Section
+   ============================================================ */
+
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.schedule-date-row {
+  margin-bottom: 24rpx;
+}
+
+.schedule-date-row:last-child {
+  margin-bottom: 0;
+}
+
+.schedule-date-label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.schedule-date-text {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #ffffff;
+  margin-right: 12rpx;
+}
+
+.schedule-weekday {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.schedule-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.slot-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 200rpx;
+  padding: 16rpx 24rpx;
+  border-radius: 12rpx;
+  transition: all 0.2s ease;
+}
+
+.slot-btn--available {
+  border: 2rpx solid #e94560;
+  background-color: rgba(233, 69, 96, 0.08);
+}
+
+.slot-btn--available:active {
+  background-color: rgba(233, 69, 96, 0.25);
+  transform: scale(0.97);
+}
+
+.slot-btn--booked {
+  border: 2rpx solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.04);
+  opacity: 0.6;
+}
+
+.slot-time {
+  font-size: 24rpx;
+  color: #ffffff;
+  margin-bottom: 4rpx;
+}
+
+.slot-price {
+  font-size: 22rpx;
+  color: #e94560;
+  font-weight: 500;
+}
+
+.slot-booked-text {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* ============================================================
+   8. Bottom Fixed Booking Bar
+   ============================================================ */
+
+.bottom-spacer {
+  height: 140rpx;
+}
+
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 32rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  background-color: #16213e;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.3);
+}
+
+.bottom-price-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.bottom-price-label {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 2rpx;
+}
+
+.bottom-price-row {
+  display: flex;
+  align-items: baseline;
+}
+
+.bottom-price-symbol {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #e94560;
+}
+
+.bottom-price-value {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #e94560;
+  margin: 0 2rpx;
+}
+
+.bottom-price-unit {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.bottom-book-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 84rpx;
+  padding: 0 64rpx;
+  border-radius: 42rpx;
+  background: linear-gradient(135deg, #e94560 0%, #c2185b 100%);
+  box-shadow: 0 4rpx 16rpx rgba(233, 69, 96, 0.4);
+}
+
+.bottom-book-btn--active {
+  opacity: 0.85;
+  transform: scale(0.97);
+}
+
+.bottom-book-text {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 2rpx;
+}
+
+/* ============================================================
+   Loading State
+   ============================================================ */
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: #0f0f1a;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(233, 69, 96, 0.2);
+  border-top-color: #e94560;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ============================================================
+   Error / Not Found State
+   ============================================================ */
+
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: #0f0f1a;
+  padding: 0 64rpx;
+}
+
+.error-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+}
+
+.error-text {
+  font-size: 30rpx;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 40rpx;
+}
+
+.error-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 48rpx;
+  border-radius: 40rpx;
+  border: 2rpx solid #e94560;
+  background-color: rgba(233, 69, 96, 0.1);
+}
+
+.error-btn-text {
+  font-size: 28rpx;
+  color: #e94560;
+}

@@ -1,0 +1,192 @@
+<!--
+  My Orders Page
+  "拼好摄" WeChat Mini Program
+  Dark anime-themed UI for viewing and managing booking orders
+-->
+<view class="page-container">
+
+  <!-- ==================== Tab Bar (Horizontally Scrollable) ==================== -->
+  <view class="tab-bar-wrapper">
+    <scroll-view
+      class="tab-bar-scroll"
+      scroll-x="{{true}}"
+      enhanced="{{true}}"
+      show-scrollbar="{{false}}"
+      scroll-into-view="tab-{{activeTab}}"
+      scroll-with-animation="{{true}}"
+    >
+      <view class="tab-bar">
+        <view
+          wx:for="{{tabs}}"
+          wx:key="key"
+          id="tab-{{item.key}}"
+          class="tab-item {{activeTab === item.key ? 'tab-active' : ''}}"
+          bindtap="onTabChange"
+          data-key="{{item.key}}"
+        >
+          <text class="tab-text">{{item.label}}</text>
+          <!-- Active underline indicator -->
+          <view class="tab-indicator" wx:if="{{activeTab === item.key}}"></view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- ==================== Order Cards List ==================== -->
+  <view class="order-list" wx:if="{{filteredOrders.length > 0}}">
+    <view
+      class="order-card"
+      wx:for="{{filteredOrders}}"
+      wx:key="id"
+      hover-class="order-card-hover"
+    >
+
+      <!-- Card Header: Order number + Status badge -->
+      <view class="order-header">
+        <text class="order-number">订单号: {{item.orderNo}}</text>
+        <view class="status-badge status-{{item.status}}">
+          <text class="status-text">{{item.statusLabel}}</text>
+        </view>
+      </view>
+
+      <!-- Photographer info row -->
+      <view class="photographer-row">
+        <image
+          class="photographer-avatar"
+          src="{{item.photographerAvatar}}"
+          mode="aspectFill"
+          lazy-load="{{true}}"
+        />
+        <view class="photographer-info">
+          <text class="photographer-name">{{item.photographerName}}</text>
+        </view>
+      </view>
+
+      <!-- Booking details -->
+      <view class="detail-section">
+        <!-- Date and time slot -->
+        <view class="detail-row">
+          <text class="detail-label">预约日期</text>
+          <text class="detail-value">{{item.dateDisplay}} {{item.weekDay}} {{item.timeSlot}}</text>
+        </view>
+
+        <!-- Shooting requirements (truncated to 1 line) -->
+        <view class="detail-row" wx:if="{{item.requirement}}">
+          <text class="detail-label">拍摄需求</text>
+          <text class="detail-value detail-ellipsis">{{item.requirement}}</text>
+        </view>
+      </view>
+
+      <!-- Price -->
+      <view class="price-row">
+        <text class="price-label">价格</text>
+        <text class="price-value">¥{{item.priceDisplay}}</text>
+      </view>
+
+      <!-- Divider before action buttons -->
+      <view class="card-divider"></view>
+
+      <!-- Action Buttons (conditional on status) -->
+      <view class="action-row">
+
+        <!-- Status: pending (待确认) -->
+        <block wx:if="{{item.status === 'pending'}}">
+          <view class="action-spacer"></view>
+          <view
+            class="action-btn action-btn-outline"
+            bindtap="onCancelOrder"
+            data-id="{{item.id}}"
+            hover-class="action-btn-hover"
+          >
+            <text class="action-btn-text">取消预约</text>
+          </view>
+        </block>
+
+        <!-- Status: confirmed (已确认) -->
+        <block wx:elif="{{item.status === 'confirmed'}}">
+          <view class="action-spacer"></view>
+          <view
+            class="action-btn action-btn-outline"
+            bindtap="onCancelOrder"
+            data-id="{{item.id}}"
+            hover-class="action-btn-hover"
+          >
+            <text class="action-btn-text">取消预约</text>
+          </view>
+          <view
+            class="action-btn action-btn-primary"
+            bindtap="onContactPhotographer"
+            data-id="{{item.id}}"
+            hover-class="action-btn-hover"
+          >
+            <text class="action-btn-text">联系摄影师</text>
+          </view>
+        </block>
+
+        <!-- Status: completed (已完成) -->
+        <block wx:elif="{{item.status === 'completed'}}">
+          <view class="action-spacer"></view>
+          <view
+            class="action-btn action-btn-outline"
+            bindtap="onReviewOrder"
+            data-id="{{item.id}}"
+            hover-class="action-btn-hover"
+          >
+            <text class="action-btn-text">评价</text>
+          </view>
+          <view
+            class="action-btn action-btn-primary"
+            bindtap="onRebookOrder"
+            data-id="{{item.id}}"
+            hover-class="action-btn-hover"
+          >
+            <text class="action-btn-text">再次预约</text>
+          </view>
+        </block>
+
+        <!-- Status: cancelled (已取消) -->
+        <block wx:elif="{{item.status === 'cancelled'}}">
+          <view class="action-spacer"></view>
+          <view
+            class="action-btn action-btn-primary"
+            bindtap="onRebookOrder"
+            data-id="{{item.id}}"
+            hover-class="action-btn-hover"
+          >
+            <text class="action-btn-text">重新预约</text>
+          </view>
+        </block>
+
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== Empty State ==================== -->
+  <view class="empty-state-container" wx:if="{{!loading && filteredOrders.length === 0}}">
+    <view class="empty-illustration">
+      <!-- Empty clipboard illustration using CSS shapes -->
+      <view class="empty-icon-wrapper">
+        <view class="empty-clipboard">
+          <view class="clipboard-top"></view>
+          <view class="clipboard-body">
+            <view class="clipboard-line"></view>
+            <view class="clipboard-line clipboard-line-short"></view>
+            <view class="clipboard-line"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <text class="empty-text">暂无订单</text>
+    <text class="empty-subtext" wx:if="{{activeTab !== 'all'}}">当前筛选条件下没有订单</text>
+    <text class="empty-subtext" wx:else>快去预约你喜欢的摄影师吧</text>
+  </view>
+
+  <!-- ==================== Loading State ==================== -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner-orders"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- Bottom safe area spacing -->
+  <view class="bottom-spacer"></view>
+</view>

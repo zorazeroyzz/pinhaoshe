@@ -1,0 +1,224 @@
+<!--
+  pages/photographer-detail/photographer-detail.wxml
+  Photographer Detail Page for 拼好摄
+  Displays full photographer profile including cover, bio, portfolio gallery,
+  service pricing, schedule preview with booking slots, and a fixed booking bar.
+-->
+
+<view class="container" wx:if="{{photographer}}">
+
+  <!-- ========== 1. Cover Area ========== -->
+  <!-- Full-width hero cover image with gradient overlay and name/city text -->
+  <view class="cover-area">
+    <image
+      class="cover-image"
+      src="{{photographer.cover}}"
+      mode="aspectFill"
+      lazy-load="{{true}}"
+    />
+    <view class="cover-gradient"></view>
+    <view class="cover-info">
+      <text class="cover-name">{{photographer.name}}</text>
+      <view class="cover-city-row">
+        <text class="cover-city-icon">&#x1F4CD;</text>
+        <text class="cover-city">{{photographer.city}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 2. Profile Section ========== -->
+  <!-- Avatar, name, star rating, order count, and city -->
+  <view class="section profile-section">
+    <view class="profile-row">
+      <image
+        class="profile-avatar"
+        src="{{photographer.avatar}}"
+        mode="aspectFill"
+      />
+      <view class="profile-info">
+        <text class="profile-name">{{photographer.name}}</text>
+        <view class="profile-meta">
+          <view class="rating-row">
+            <text class="rating-stars">{{ratingStars}}</text>
+            <text class="rating-score">{{photographer.rating}}</text>
+          </view>
+          <view class="meta-divider"></view>
+          <text class="profile-orders">{{photographer.orderCount}}单</text>
+          <view class="meta-divider"></view>
+          <text class="profile-city">{{photographer.city}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 3. Tags Section ========== -->
+  <!-- Specialty tag pills displayed in colored badges -->
+  <view class="section tags-section" wx:if="{{photographer.tags.length > 0}}">
+    <view class="tags-wrap">
+      <view
+        wx:for="{{photographer.tags}}"
+        wx:key="*this"
+        class="tag-pill"
+      >
+        <text class="tag-text">{{item}}</text>
+      </view>
+      <view
+        wx:for="{{photographer.specialties}}"
+        wx:key="*this"
+        class="tag-pill tag-pill--specialty"
+      >
+        <text class="tag-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 4. About Section ========== -->
+  <!-- Card with photographer biography / description -->
+  <view class="section card about-section">
+    <view class="section-header">
+      <view class="section-indicator"></view>
+      <text class="section-title">关于摄影师</text>
+    </view>
+    <text class="about-text">{{photographer.description}}</text>
+  </view>
+
+  <!-- ========== 5. Portfolio Section ========== -->
+  <!-- Horizontal scrollable photo gallery with preview on tap -->
+  <view class="section portfolio-section" wx:if="{{photographer.photos.length > 0}}">
+    <view class="section-header">
+      <view class="section-indicator"></view>
+      <text class="section-title">作品集</text>
+      <text class="section-count">{{photographer.photos.length}}张</text>
+    </view>
+    <scroll-view
+      class="portfolio-scroll"
+      scroll-x="{{true}}"
+      enhanced="{{true}}"
+      show-scrollbar="{{false}}"
+    >
+      <view class="portfolio-inner">
+        <view
+          wx:for="{{photographer.photos}}"
+          wx:key="*this"
+          class="portfolio-item"
+          data-index="{{index}}"
+          bindtap="onPortfolioTap"
+          hover-class="portfolio-item--active"
+          hover-stay-time="100"
+        >
+          <image
+            class="portfolio-image"
+            src="{{item}}"
+            mode="aspectFill"
+            lazy-load="{{true}}"
+          />
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- ========== 6. Service & Pricing Section ========== -->
+  <!-- List of services offered with their prices -->
+  <view class="section card service-section">
+    <view class="section-header">
+      <view class="section-indicator"></view>
+      <text class="section-title">服务与价格</text>
+    </view>
+    <view class="service-list">
+      <view
+        wx:for="{{services}}"
+        wx:key="name"
+        class="service-item"
+      >
+        <view class="service-info">
+          <text class="service-name">{{item.name}}</text>
+          <text class="service-desc">{{item.desc}}</text>
+        </view>
+        <view class="service-price-col">
+          <text class="service-price">¥{{item.price}}</text>
+          <text class="service-unit">/{{item.unit}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 7. Schedule Preview Section ========== -->
+  <!-- Next 3 available dates with time slot buttons -->
+  <view class="section card schedule-section" wx:if="{{scheduleDates.length > 0}}">
+    <view class="section-header">
+      <view class="section-indicator"></view>
+      <text class="section-title">可预约时间</text>
+    </view>
+    <view class="schedule-list">
+      <view
+        wx:for="{{scheduleDates}}"
+        wx:key="date"
+        class="schedule-date-row"
+      >
+        <!-- Date label: e.g. "03-05 周三" -->
+        <view class="schedule-date-label">
+          <text class="schedule-date-text">{{item.dateDisplay}}</text>
+          <text class="schedule-weekday">{{item.weekday}}</text>
+        </view>
+        <!-- Time slot buttons -->
+        <view class="schedule-slots">
+          <view
+            wx:for="{{item.slots}}"
+            wx:for-item="slot"
+            wx:for-index="slotIdx"
+            wx:key="time"
+            class="slot-btn {{slot.status === 'booked' ? 'slot-btn--booked' : 'slot-btn--available'}}"
+            data-date="{{item.date}}"
+            data-time="{{slot.time}}"
+            data-price="{{slot.price}}"
+            data-status="{{slot.status}}"
+            bindtap="onSlotTap"
+          >
+            <text class="slot-time">{{slot.time}}</text>
+            <text class="slot-price" wx:if="{{slot.status === 'available'}}">¥{{slot.price}}</text>
+            <text class="slot-booked-text" wx:if="{{slot.status === 'booked'}}">已约</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Bottom spacer to prevent content hidden behind fixed bar -->
+  <view class="bottom-spacer"></view>
+
+</view>
+
+<!-- ========== Loading State ========== -->
+<view class="loading-state" wx:if="{{loading}}">
+  <view class="loading-spinner"></view>
+  <text class="loading-text">加载中...</text>
+</view>
+
+<!-- ========== Error / Not Found State ========== -->
+<view class="error-state" wx:if="{{!loading && !photographer}}">
+  <text class="error-icon">&#x1F4F7;</text>
+  <text class="error-text">摄影师信息未找到</text>
+  <view class="error-btn" bindtap="onGoBack">
+    <text class="error-btn-text">返回上一页</text>
+  </view>
+</view>
+
+<!-- ========== 8. Bottom Fixed Booking Bar ========== -->
+<view class="bottom-bar" wx:if="{{photographer}}">
+  <view class="bottom-price-info">
+    <text class="bottom-price-label">起步价</text>
+    <view class="bottom-price-row">
+      <text class="bottom-price-symbol">¥</text>
+      <text class="bottom-price-value">{{photographer.price}}</text>
+      <text class="bottom-price-unit">起</text>
+    </view>
+  </view>
+  <view
+    class="bottom-book-btn"
+    bindtap="onBookNow"
+    hover-class="bottom-book-btn--active"
+    hover-stay-time="100"
+  >
+    <text class="bottom-book-text">立即预约</text>
+  </view>
+</view>

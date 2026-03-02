@@ -1,0 +1,65 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/publish/publish",
+    "pages/photographer/photographer",
+    "pages/photographer-detail/photographer-detail",
+    "pages/schedule/schedule",
+    "pages/booking/booking",
+    "pages/coser/coser",
+    "pages/coser-detail/coser-detail",
+    "pages/profile/profile",
+    "pages/edit-profile/edit-profile",
+    "pages/my-orders/my-orders",
+    "pages/my-schedule/my-schedule"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#1a1a2e",
+    "navigationBarTitleText": "拼好摄",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0f0f1a"
+  },
+  "tabBar": {
+    "color": "#8a8a9a",
+    "selectedColor": "#e94560",
+    "backgroundColor": "#16213e",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "发现",
+        "iconPath": "images/tab-discover.png",
+        "selectedIconPath": "images/tab-discover-active.png"
+      },
+      {
+        "pagePath": "pages/photographer/photographer",
+        "text": "摄影师",
+        "iconPath": "images/tab-camera.png",
+        "selectedIconPath": "images/tab-camera-active.png"
+      },
+      {
+        "pagePath": "pages/coser/coser",
+        "text": "Coser",
+        "iconPath": "images/tab-coser.png",
+        "selectedIconPath": "images/tab-coser-active.png"
+      },
+      {
+        "pagePath": "pages/publish/publish",
+        "text": "发布",
+        "iconPath": "images/tab-publish.png",
+        "selectedIconPath": "images/tab-publish-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab-profile.png",
+        "selectedIconPath": "images/tab-profile-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

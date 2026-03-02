@@ -1,0 +1,425 @@
+/**
+ * pages/coser/coser.wxss
+ * Styles for the Coser listing page.
+ * Dark anime-themed UI with primary accent #e94560.
+ * Features: search bar, horizontal filter tabs, 2-column card grid
+ * with gradient overlays, avatar badges, and tag pills.
+ */
+
+/* ===================================================
+   Page Container
+   =================================================== */
+.container {
+  min-height: 100vh;
+  background-color: var(--bg-dark, #0f0f1a);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ===================================================
+   Search Bar
+   =================================================== */
+.search-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 20rpx 24rpx 16rpx;
+  background: linear-gradient(180deg, #0f0f1a 80%, rgba(15, 15, 26, 0.92));
+  backdrop-filter: blur(20rpx);
+}
+
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  background: var(--bg-card, #16213e);
+  border: 2rpx solid var(--border-color, #2a2a4a);
+  border-radius: 48rpx;
+  padding: 16rpx 28rpx;
+  transition: border-color 0.3s ease;
+}
+
+.search-input-wrap:focus-within {
+  border-color: var(--primary, #e94560);
+}
+
+.search-icon {
+  font-size: 28rpx;
+  margin-right: 16rpx;
+  opacity: 0.6;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: var(--text-primary, #ffffff);
+  background: transparent;
+  min-height: 40rpx;
+}
+
+.search-placeholder {
+  color: var(--text-muted, #6b6b80);
+  font-size: 26rpx;
+}
+
+.search-clear {
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 12rpx;
+}
+
+.clear-icon {
+  font-size: 24rpx;
+  color: var(--text-muted, #6b6b80);
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  width: 36rpx;
+  height: 36rpx;
+  line-height: 36rpx;
+  text-align: center;
+  display: block;
+}
+
+/* ===================================================
+   Filter Category Tabs
+   =================================================== */
+.filter-tabs {
+  padding: 8rpx 0 16rpx;
+  white-space: nowrap;
+  background: var(--bg-dark, #0f0f1a);
+}
+
+.tabs-inner {
+  display: inline-flex;
+  padding: 0 24rpx;
+  gap: 16rpx;
+}
+
+.tab-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12rpx 28rpx;
+  border-radius: 32rpx;
+  background: var(--bg-card, #16213e);
+  border: 2rpx solid transparent;
+  position: relative;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.tab-item:active {
+  transform: scale(0.95);
+}
+
+.tab-text {
+  font-size: 24rpx;
+  color: var(--text-secondary, #a0a0b8);
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.tab-active {
+  background: rgba(233, 69, 96, 0.15);
+  border-color: rgba(233, 69, 96, 0.4);
+}
+
+.tab-active .tab-text {
+  color: var(--primary, #e94560);
+  font-weight: 600;
+}
+
+.tab-indicator {
+  width: 24rpx;
+  height: 4rpx;
+  border-radius: 2rpx;
+  background: var(--primary, #e94560);
+  margin-top: 6rpx;
+  box-shadow: 0 0 8rpx rgba(233, 69, 96, 0.6);
+}
+
+/* ===================================================
+   Result Summary
+   =================================================== */
+.result-summary {
+  padding: 8rpx 28rpx 16rpx;
+}
+
+.result-count {
+  font-size: 24rpx;
+  color: var(--text-muted, #6b6b80);
+}
+
+.count-highlight {
+  color: var(--primary, #e94560);
+  font-weight: 600;
+}
+
+/* ===================================================
+   Coser Card Grid - 2 Columns
+   =================================================== */
+.coser-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 16rpx;
+  gap: 16rpx;
+}
+
+.coser-card {
+  width: calc(50% - 8rpx);
+  border-radius: 20rpx;
+  overflow: hidden;
+  background: var(--bg-card, #16213e);
+  border: 1rpx solid rgba(255, 255, 255, 0.04);
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.coser-card--active {
+  transform: scale(0.97);
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.5);
+}
+
+/* ===================================================
+   Card Image Container (3:4 aspect ratio)
+   =================================================== */
+.card-image-container {
+  position: relative;
+  width: 100%;
+  /* 3:4 aspect ratio via padding-bottom */
+  padding-bottom: 133.33%;
+  overflow: hidden;
+  background: var(--bg-card-light, #1a2744);
+}
+
+.card-cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.4s ease;
+}
+
+.coser-card:active .card-cover {
+  transform: scale(1.05);
+}
+
+/* ===================================================
+   Tag Pills (overlaid on the image)
+   =================================================== */
+.card-tags {
+  position: absolute;
+  top: 16rpx;
+  left: 12rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  max-width: calc(100% - 24rpx);
+  z-index: 5;
+}
+
+.card-tag {
+  display: inline-block;
+  padding: 4rpx 14rpx;
+  border-radius: 16rpx;
+  font-size: 20rpx;
+  font-weight: 500;
+  color: #ffffff;
+  background: rgba(233, 69, 96, 0.75);
+  backdrop-filter: blur(8rpx);
+  border: 1rpx solid rgba(233, 69, 96, 0.4);
+  line-height: 1.4;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 160rpx;
+}
+
+/* Alternate tag colors for visual variety */
+.card-tag:nth-child(2) {
+  background: rgba(168, 85, 247, 0.7);
+  border-color: rgba(168, 85, 247, 0.4);
+}
+
+.card-tag:nth-child(3) {
+  background: rgba(6, 182, 212, 0.7);
+  border-color: rgba(6, 182, 212, 0.4);
+}
+
+/* ===================================================
+   City Badge (top-right)
+   =================================================== */
+.city-badge {
+  position: absolute;
+  top: 16rpx;
+  right: 12rpx;
+  z-index: 5;
+  padding: 4rpx 14rpx;
+  border-radius: 16rpx;
+  background: rgba(15, 15, 26, 0.65);
+  backdrop-filter: blur(8rpx);
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.city-text {
+  font-size: 20rpx;
+  color: var(--text-secondary, #a0a0b8);
+}
+
+/* ===================================================
+   Bottom Gradient Overlay (avatar + name + followers)
+   =================================================== */
+.card-gradient-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 60rpx 16rpx 16rpx;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 15, 26, 0) 0%,
+    rgba(15, 15, 26, 0.55) 35%,
+    rgba(15, 15, 26, 0.88) 100%
+  );
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  z-index: 4;
+}
+
+.overlay-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.coser-avatar {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  border: 3rpx solid rgba(233, 69, 96, 0.5);
+  flex-shrink: 0;
+  background: var(--bg-card, #16213e);
+}
+
+.coser-name {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #ffffff;
+  margin-left: 10rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.6);
+}
+
+.overlay-right {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: 8rpx;
+}
+
+.follower-icon {
+  font-size: 20rpx;
+  color: var(--primary, #e94560);
+  margin-right: 4rpx;
+}
+
+.follower-count {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.8);
+  text-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.5);
+}
+
+/* ===================================================
+   Empty State
+   =================================================== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 160rpx 48rpx 120rpx;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 32rpx;
+  opacity: 0.4;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: var(--text-secondary, #a0a0b8);
+  margin-bottom: 12rpx;
+}
+
+.empty-hint {
+  font-size: 24rpx;
+  color: var(--text-muted, #6b6b80);
+}
+
+/* ===================================================
+   Loading Skeleton
+   =================================================== */
+.skeleton-card .card-image-container {
+  background: linear-gradient(135deg, #16213e 0%, #1a2744 100%);
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.04) 50%,
+    transparent 100%
+  );
+  animation: shimmer 1.5s infinite;
+  z-index: 2;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+.skeleton-avatar {
+  position: absolute;
+  bottom: 20rpx;
+  left: 16rpx;
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.skeleton-name {
+  position: absolute;
+  bottom: 28rpx;
+  left: 80rpx;
+  width: 100rpx;
+  height: 24rpx;
+  border-radius: 12rpx;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ===================================================
+   Bottom Safe Area Spacer (for tab bar)
+   =================================================== */
+.bottom-spacer {
+  height: 24rpx;
+}

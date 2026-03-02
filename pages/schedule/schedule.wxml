@@ -1,0 +1,186 @@
+<!--
+  pages/schedule/schedule.wxml
+  Schedule Viewing Page for 拼好摄 (PinHaoShe)
+  Displays a photographer's full monthly calendar with bookable time slots.
+  Users select a date from the calendar, then pick an available time slot to
+  navigate to the booking confirmation page.
+-->
+
+<view class="schedule-page">
+
+  <!-- ========== Loading State ========== -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- ========== Error / Not Found State ========== -->
+  <view class="error-state" wx:if="{{!loading && !photographer}}">
+    <text class="error-icon">&#x1F4C5;</text>
+    <text class="error-text">摄影师信息未找到</text>
+    <view class="error-btn" bindtap="onGoBack">
+      <text class="error-btn-text">返回上一页</text>
+    </view>
+  </view>
+
+  <!-- ========== Main Content (shown when data is loaded) ========== -->
+  <view class="schedule-content" wx:if="{{!loading && photographer}}">
+
+    <!-- ============================================================
+         1. Photographer Mini Card
+         Compact one-line card with avatar, name, and star rating
+         ============================================================ -->
+    <view class="photographer-mini-card" bindtap="onPhotographerTap">
+      <image
+        class="mini-avatar"
+        src="{{photographer.avatar}}"
+        mode="aspectFill"
+      />
+      <view class="mini-info">
+        <text class="mini-name">{{photographer.name}}</text>
+      </view>
+      <view class="mini-rating">
+        <text class="mini-star">&#x2605;</text>
+        <text class="mini-score">{{photographer.rating}}</text>
+      </view>
+      <view class="mini-city-tag" wx:if="{{photographer.city}}">
+        <text class="mini-city-text">{{photographer.city}}</text>
+      </view>
+    </view>
+
+    <!-- ============================================================
+         2. Calendar Section
+         Month navigation header, weekday labels, and date grid
+         ============================================================ -->
+    <view class="calendar-card">
+
+      <!-- Month navigation header with left/right arrows -->
+      <view class="calendar-header">
+        <view
+          class="calendar-nav-btn"
+          bindtap="onPrevMonth"
+          hover-class="nav-btn-active"
+          hover-stay-time="100"
+        >
+          <text class="nav-arrow">&lt;</text>
+        </view>
+        <text class="calendar-month-label">{{currentYear}}年{{currentMonth}}月</text>
+        <view
+          class="calendar-nav-btn"
+          bindtap="onNextMonth"
+          hover-class="nav-btn-active"
+          hover-stay-time="100"
+        >
+          <text class="nav-arrow">&gt;</text>
+        </view>
+      </view>
+
+      <!-- Weekday header row: 日 一 二 三 四 五 六 -->
+      <view class="weekday-header">
+        <view class="weekday-cell" wx:for="{{weekdays}}" wx:key="*this">
+          <text class="weekday-text">{{item}}</text>
+        </view>
+      </view>
+
+      <!-- Calendar grid of day cells -->
+      <view class="calendar-grid">
+        <view
+          wx:for="{{calendarDays}}"
+          wx:key="key"
+          class="day-cell {{item.isEmpty ? 'day-cell--empty' : ''}} {{item.isPast ? 'day-cell--past' : ''}} {{item.isSelected ? 'day-cell--selected' : ''}} {{item.isToday ? 'day-cell--today' : ''}}"
+          data-date-str="{{item.dateStr}}"
+          data-is-past="{{item.isPast}}"
+          data-is-empty="{{item.isEmpty}}"
+          bindtap="onDayTap"
+        >
+          <!-- Day number -->
+          <text class="day-number" wx:if="{{!item.isEmpty}}">{{item.day}}</text>
+
+          <!-- Availability dot indicator below the number -->
+          <view
+            wx:if="{{!item.isEmpty && !item.isPast && item.dotType === 'available'}}"
+            class="day-dot day-dot--available"
+          ></view>
+          <view
+            wx:if="{{!item.isEmpty && !item.isPast && item.dotType === 'fully-booked'}}"
+            class="day-dot day-dot--booked"
+          ></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ============================================================
+         3. Available Slots for Selected Day
+         Shows time slot cards for the currently selected date
+         ============================================================ -->
+    <view class="slots-section" wx:if="{{selectedDate}}">
+
+      <!-- Section title: formatted date and weekday -->
+      <view class="slots-header">
+        <view class="slots-indicator"></view>
+        <text class="slots-title">{{selectedDateDisplay}}</text>
+      </view>
+
+      <!-- Time slot list -->
+      <view class="slots-list" wx:if="{{selectedSlots.length > 0}}">
+        <view
+          wx:for="{{selectedSlots}}"
+          wx:key="time"
+          class="slot-card {{item.status === 'booked' ? 'slot-card--booked' : 'slot-card--available'}}"
+          data-time="{{item.time}}"
+          data-price="{{item.price}}"
+          data-status="{{item.status}}"
+          bindtap="onSlotTap"
+          hover-class="{{item.status === 'available' ? 'slot-card--hover' : ''}}"
+          hover-stay-time="100"
+        >
+          <!-- Left side: time range -->
+          <view class="slot-left">
+            <text class="slot-time-icon">&#x1F552;</text>
+            <text class="slot-time-text">{{item.time}}</text>
+          </view>
+
+          <!-- Right side: price and status -->
+          <view class="slot-right">
+            <text class="slot-price">&#xA5;{{item.price}}</text>
+            <view
+              class="slot-status {{item.status === 'available' ? 'slot-status--available' : 'slot-status--booked'}}"
+            >
+              <text class="slot-status-text">{{item.status === 'available' ? '可预约' : '已预约'}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- Empty state: no slots for selected day -->
+      <view class="slots-empty" wx:if="{{selectedSlots.length === 0}}">
+        <text class="slots-empty-icon">&#x1F4AD;</text>
+        <text class="slots-empty-text">该日暂无可预约时段</text>
+      </view>
+    </view>
+
+    <!-- ============================================================
+         4. Legend
+         Explains the meaning of colored dots on the calendar
+         ============================================================ -->
+    <view class="legend-section">
+      <view class="legend-item">
+        <view class="legend-dot legend-dot--available"></view>
+        <text class="legend-text">可预约</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-dot legend-dot--booked"></view>
+        <text class="legend-text">已约满</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-dot legend-dot--today"></view>
+        <text class="legend-text">今天</text>
+      </view>
+    </view>
+
+    <!-- Bottom safe area spacer -->
+    <view class="bottom-safe-spacer"></view>
+
+  </view>
+
+</view>

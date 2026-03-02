@@ -1,0 +1,180 @@
+<!--
+  photographer.wxml - Photographer listing page
+  Tab bar page showing all available photographers for booking.
+  Features: search, category filters, sort options, pull-to-refresh.
+-->
+<view class="page-container">
+
+  <!-- Search bar -->
+  <view class="search-section">
+    <view class="search-bar">
+      <text class="search-icon">&#x1F50D;</text>
+      <input
+        class="search-input"
+        type="text"
+        placeholder="搜索摄影师、风格、标签..."
+        placeholder-class="search-placeholder"
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearchConfirm"
+        confirm-type="search"
+      />
+      <view
+        class="search-clear"
+        wx:if="{{searchKeyword.length > 0}}"
+        bindtap="clearSearch"
+      >
+        <text class="clear-icon">&#x2715;</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Category filter tags (horizontal scroll) -->
+  <view class="filter-section">
+    <scroll-view
+      class="filter-scroll"
+      scroll-x="{{true}}"
+      enhanced="{{true}}"
+      show-scrollbar="{{false}}"
+      scroll-into-view="{{scrollIntoTag}}"
+    >
+      <view class="filter-tags">
+        <view
+          wx:for="{{categoryTags}}"
+          wx:key="id"
+          id="tag-{{item.id}}"
+          class="filter-tag {{activeCategory === item.id ? 'filter-tag-active' : ''}}"
+          bindtap="onCategoryTap"
+          data-id="{{item.id}}"
+        >
+          <text class="filter-tag-text">{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- Sort options bar -->
+  <view class="sort-section">
+    <view
+      wx:for="{{sortOptions}}"
+      wx:key="id"
+      class="sort-item {{activeSortId === item.id ? 'sort-item-active' : ''}}"
+      bindtap="onSortTap"
+      data-id="{{item.id}}"
+    >
+      <text class="sort-text">{{item.name}}</text>
+      <text class="sort-indicator" wx:if="{{activeSortId === item.id}}">&#x25BC;</text>
+    </view>
+  </view>
+
+  <!-- Photographer list -->
+  <scroll-view
+    class="photographer-list"
+    scroll-y="{{true}}"
+    enhanced="{{true}}"
+    show-scrollbar="{{false}}"
+    refresher-enabled="{{true}}"
+    refresher-triggered="{{isRefreshing}}"
+    bindrefresherrefresh="onPullDownRefresh"
+    bindscrolltolower="onReachBottom"
+    lower-threshold="{{100}}"
+  >
+    <!-- Result count hint -->
+    <view class="result-hint" wx:if="{{searchKeyword || activeCategory !== 'all'}}">
+      <text class="result-hint-text">共找到 {{filteredList.length}} 位摄影师</text>
+    </view>
+
+    <!-- Photographer cards -->
+    <view
+      wx:for="{{filteredList}}"
+      wx:key="id"
+      class="photographer-card"
+      bindtap="goToDetail"
+      data-id="{{item.id}}"
+    >
+      <!-- Cover image on the left -->
+      <view class="card-cover-wrap">
+        <image
+          class="card-cover"
+          src="{{item.cover}}"
+          mode="aspectFill"
+          lazy-load="{{true}}"
+        />
+        <!-- City badge overlaid on image -->
+        <view class="card-city-badge">
+          <text class="card-city-text">{{item.city}}</text>
+        </view>
+      </view>
+
+      <!-- Info section on the right -->
+      <view class="card-info">
+        <!-- Row 1: Name + Rating -->
+        <view class="card-header">
+          <text class="card-name">{{item.name}}</text>
+          <view class="card-rating">
+            <text class="rating-stars">{{item.ratingStars}}</text>
+            <text class="rating-value">{{item.rating}}</text>
+          </view>
+        </view>
+
+        <!-- Row 2: Price -->
+        <view class="card-price-row">
+          <text class="card-price-symbol">&#xA5;</text>
+          <text class="card-price-value">{{item.price}}</text>
+          <text class="card-price-unit">/{{item.priceUnit}}起</text>
+        </view>
+
+        <!-- Row 3: Tags -->
+        <view class="card-tags">
+          <text
+            wx:for="{{item.tags}}"
+            wx:for-item="tag"
+            wx:key="*this"
+            class="card-tag"
+          >{{tag}}</text>
+        </view>
+
+        <!-- Row 4: Description (single line, ellipsis) -->
+        <view class="card-desc-row">
+          <text class="card-desc">{{item.description}}</text>
+        </view>
+
+        <!-- Row 5: Order count + Detail button -->
+        <view class="card-footer">
+          <text class="card-orders">已完成 {{item.orderCount}} 单</text>
+          <view
+            class="card-detail-btn"
+            catchtap="goToDetail"
+            data-id="{{item.id}}"
+          >
+            <text class="card-detail-btn-text">查看详情</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Empty state -->
+    <view class="empty-state" wx:if="{{filteredList.length === 0 && !isLoading}}">
+      <view class="empty-icon-wrap">
+        <text class="empty-icon">&#x1F4F7;</text>
+      </view>
+      <text class="empty-title">暂无摄影师</text>
+      <text class="empty-desc" wx:if="{{searchKeyword}}">没有找到"{{searchKeyword}}"相关的摄影师</text>
+      <text class="empty-desc" wx:elif="{{activeCategory !== 'all'}}">该分类下暂无摄影师入驻</text>
+      <text class="empty-desc" wx:else>摄影师正在入驻中，敬请期待</text>
+      <view class="empty-action" bindtap="resetFilters" wx:if="{{searchKeyword || activeCategory !== 'all'}}">
+        <text class="empty-action-text">清除筛选条件</text>
+      </view>
+    </view>
+
+    <!-- Loading indicator at bottom -->
+    <view class="loading-more" wx:if="{{isLoading}}">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <!-- Bottom safe area spacer for tab bar -->
+    <view class="bottom-spacer"></view>
+  </scroll-view>
+
+</view>

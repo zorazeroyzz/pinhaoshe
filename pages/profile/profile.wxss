@@ -1,0 +1,318 @@
+/**
+ * Profile Page Styles
+ * "拼好摄" WeChat Mini Program
+ * Dark anime-themed UI
+ * Primary palette: bg #0f0f1a, cards #16213e, accent #e94560
+ */
+
+/* ============================================================
+   Page Container
+   ============================================================ */
+.page-container {
+  min-height: 100vh;
+  background-color: #0f0f1a;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ============================================================
+   Header Section with Gradient Background
+   ============================================================ */
+.header {
+  position: relative;
+  padding: 40rpx 32rpx 48rpx;
+  overflow: hidden;
+}
+
+.header-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    180deg,
+    #1a1a2e 0%,
+    #16213e 40%,
+    #0f0f1a 100%
+  );
+  z-index: 0;
+}
+
+/* Decorative anime-style accent glow */
+.header-bg::after {
+  content: '';
+  position: absolute;
+  top: -60rpx;
+  right: -40rpx;
+  width: 300rpx;
+  height: 300rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(233, 69, 96, 0.15) 0%, transparent 70%);
+  z-index: 0;
+}
+
+/* ============================================================
+   User Info Layout
+   ============================================================ */
+.user-info {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+}
+
+/* ============================================================
+   Avatar
+   ============================================================ */
+.avatar-wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(233, 69, 96, 0.6);
+  background-color: #1a1a2e;
+}
+
+/* "点击登录" label below avatar for guest state */
+.avatar-placeholder-text {
+  text-align: center;
+  margin-top: 16rpx;
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ============================================================
+   User Details (Nickname, Role, Phone)
+   ============================================================ */
+.user-details {
+  flex: 1;
+  margin-left: 28rpx;
+  overflow: hidden;
+}
+
+.nickname-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.nickname {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #ffffff;
+  margin-right: 16rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 280rpx;
+}
+
+/* Role badge base */
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  flex-shrink: 0;
+}
+
+.role-text {
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+/* Role-specific badge colors */
+.role-photographer {
+  background: linear-gradient(135deg, #e94560, #c23152);
+}
+.role-photographer .role-text {
+  color: #ffffff;
+}
+
+.role-coser {
+  background: linear-gradient(135deg, #a855f7, #7c3aed);
+}
+.role-coser .role-text {
+  color: #ffffff;
+}
+
+.role-user {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+}
+.role-user .role-text {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.phone {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 2rpx;
+}
+
+/* ============================================================
+   Edit Profile Button
+   ============================================================ */
+.edit-btn {
+  flex-shrink: 0;
+  padding: 12rpx 28rpx;
+  border: 1rpx solid rgba(233, 69, 96, 0.6);
+  border-radius: 32rpx;
+  background: transparent;
+  margin-left: 12rpx;
+}
+
+.edit-btn-text {
+  font-size: 24rpx;
+  color: #e94560;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   Stats Card (3-column row)
+   ============================================================ */
+.stats-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin: 0 32rpx 24rpx;
+  padding: 32rpx 0;
+  background: #16213e;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.2);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+
+/* Vertical dividers between stat items */
+.stat-item + .stat-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1rpx;
+  height: 48rpx;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.stat-value {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 8rpx;
+}
+
+/* ============================================================
+   Menu Card
+   ============================================================ */
+.menu-card {
+  margin: 0 32rpx 24rpx;
+}
+
+.menu-card-inner {
+  background: #16213e;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================================
+   Menu Item
+   ============================================================ */
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.06);
+  transition: background-color 0.15s ease;
+}
+
+/* Remove bottom border on the last item in each group */
+.menu-item:last-child,
+.menu-item-last {
+  border-bottom: none;
+}
+
+.menu-item-hover {
+  background-color: rgba(233, 69, 96, 0.08);
+}
+
+.menu-item-left {
+  display: flex;
+  align-items: center;
+}
+
+.menu-icon {
+  font-size: 36rpx;
+  width: 48rpx;
+  text-align: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.menu-text {
+  font-size: 30rpx;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.menu-arrow {
+  font-size: 36rpx;
+  color: rgba(255, 255, 255, 0.25);
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* ============================================================
+   Logout Button
+   ============================================================ */
+.logout-section {
+  margin: 48rpx 32rpx 0;
+}
+
+.logout-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border: 1rpx solid rgba(233, 69, 96, 0.5);
+  border-radius: 44rpx;
+  background: transparent;
+  transition: all 0.15s ease;
+}
+
+.logout-btn-hover {
+  background: rgba(233, 69, 96, 0.12);
+  border-color: #e94560;
+}
+
+.logout-btn-text {
+  font-size: 30rpx;
+  color: #e94560;
+  font-weight: 500;
+}
+
+/* ============================================================
+   Bottom Spacer for Tab Bar pages
+   ============================================================ */
+.bottom-spacer {
+  height: 120rpx;
+}

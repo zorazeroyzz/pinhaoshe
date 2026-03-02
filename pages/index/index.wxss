@@ -1,0 +1,475 @@
+/*
+  pages/index/index.wxss
+  Home / Discovery Feed Styles for 拼好摄
+  Dark anime-themed UI with waterfall photo layout
+*/
+
+/* ========== Page Container ========== */
+.container {
+  min-height: 100vh;
+  background-color: #0f0f1a;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+}
+
+/* ========== Search Bar ========== */
+.search-bar {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 24rpx 16rpx;
+  gap: 20rpx;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: #0f0f1a;
+}
+
+.search-input-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #1a2744 0%, #16213e 100%);
+  border: 1rpx solid rgba(255, 255, 255, 0.06);
+  border-radius: 48rpx;
+  padding: 16rpx 28rpx;
+  height: 72rpx;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+}
+
+.search-input-wrap:active {
+  border-color: rgba(233, 69, 96, 0.4);
+}
+
+.search-icon {
+  font-size: 28rpx;
+  margin-right: 16rpx;
+  opacity: 0.6;
+  line-height: 1;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 26rpx;
+  color: #ffffff;
+  height: 40rpx;
+  line-height: 40rpx;
+}
+
+.search-placeholder {
+  color: #6b6b80;
+  font-size: 26rpx;
+}
+
+.filter-btn {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a2744 0%, #16213e 100%);
+  border: 1rpx solid rgba(255, 255, 255, 0.06);
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:active {
+  background: linear-gradient(135deg, #e94560 0%, #c23152 100%);
+  border-color: transparent;
+  transform: scale(0.92);
+}
+
+.filter-icon {
+  font-size: 30rpx;
+  color: #a0a0b8;
+  line-height: 1;
+}
+
+.filter-btn:active .filter-icon {
+  color: #ffffff;
+}
+
+/* ========== Category Tabs ========== */
+.category-tabs {
+  width: 100%;
+  white-space: nowrap;
+  padding: 0 0 8rpx;
+  background-color: #0f0f1a;
+  position: sticky;
+  top: 108rpx; /* below search bar */
+  z-index: 99;
+}
+
+.tabs-inner {
+  display: inline-flex;
+  padding: 8rpx 24rpx 16rpx;
+  gap: 8rpx;
+}
+
+.tab-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12rpx 28rpx;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.tab-text {
+  font-size: 26rpx;
+  color: #6b6b80;
+  font-weight: 400;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.tab-active .tab-text {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 28rpx;
+}
+
+.tab-indicator {
+  width: 36rpx;
+  height: 6rpx;
+  border-radius: 3rpx;
+  background: linear-gradient(90deg, #e94560, #ff6b81);
+  margin-top: 8rpx;
+  animation: tabIndicatorIn 0.25s ease-out;
+}
+
+@keyframes tabIndicatorIn {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+/* ========== Waterfall / Masonry Grid ========== */
+.waterfall-container {
+  display: flex;
+  padding: 0 16rpx;
+  gap: 16rpx;
+}
+
+.waterfall-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+/* ========== Photo Card ========== */
+.photo-card {
+  background: linear-gradient(180deg, #16213e 0%, #1a2744 100%);
+  border-radius: 20rpx;
+  overflow: hidden;
+  border: 1rpx solid rgba(255, 255, 255, 0.04);
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.25);
+  position: relative;
+  transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 0.25s ease;
+}
+
+.photo-card--active {
+  transform: scale(0.96);
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.4);
+}
+
+/* Card image wrapper - maintains aspect ratio via padding-bottom */
+.card-image-wrap {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1e2d4a 0%, #16213e 100%);
+}
+
+.card-image {
+  width: 100%;
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/*
+  Gradient overlay for title readability.
+  Uses negative margin to pull up over the bottom of the image area,
+  creating a smooth gradient-to-card-background transition.
+*/
+.card-overlay {
+  position: relative;
+  margin-top: -100rpx;
+  padding: 60rpx 20rpx 16rpx;
+  background: linear-gradient(
+    to top,
+    rgba(22, 33, 62, 1) 0%,
+    rgba(22, 33, 62, 0.85) 40%,
+    transparent 100%
+  );
+  z-index: 2;
+}
+
+.card-title {
+  font-size: 24rpx;
+  color: #ffffff;
+  font-weight: 500;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.5);
+}
+
+/* ========== Card Footer (Author + Likes) ========== */
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 20rpx 20rpx;
+  background-color: #16213e;
+}
+
+.card-author {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0; /* Allow text truncation */
+}
+
+.author-avatar {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  border: 2rpx solid rgba(233, 69, 96, 0.3);
+  flex-shrink: 0;
+  background-color: #1e2d4a;
+}
+
+.author-name {
+  font-size: 22rpx;
+  color: #a0a0b8;
+  margin-left: 12rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-likes {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 4rpx 8rpx;
+  margin-left: 8rpx;
+}
+
+.like-icon {
+  font-size: 24rpx;
+  color: #6b6b80;
+  transition: all 0.3s ease;
+  line-height: 1;
+}
+
+.like-icon.liked {
+  color: #e94560;
+  animation: likePopIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes likePopIn {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+
+.like-count {
+  font-size: 20rpx;
+  color: #6b6b80;
+  margin-left: 6rpx;
+  line-height: 1;
+}
+
+/* ========== Empty State ========== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 48rpx 120rpx;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 32rpx;
+  opacity: 0.4;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #a0a0b8;
+  margin-bottom: 12rpx;
+}
+
+.empty-hint {
+  font-size: 24rpx;
+  color: #6b6b80;
+}
+
+/* ========== Load More Indicator ========== */
+.load-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 0 32rpx;
+}
+
+.loading-dot-group {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.loading-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background-color: #e94560;
+  animation: dotBounce 1.2s ease-in-out infinite;
+}
+
+.loading-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loading-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes dotBounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.3;
+  }
+  30% {
+    transform: translateY(-12rpx);
+    opacity: 1;
+  }
+}
+
+.load-more-text {
+  font-size: 22rpx;
+  color: #6b6b80;
+}
+
+/* ========== No More Data ========== */
+.no-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 48rpx 32rpx;
+  gap: 24rpx;
+}
+
+.no-more-line {
+  flex: 1;
+  height: 1rpx;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(107, 107, 128, 0.3),
+    transparent
+  );
+}
+
+.no-more-text {
+  font-size: 22rpx;
+  color: #6b6b80;
+  white-space: nowrap;
+}
+
+/* ========== Skeleton / Shimmer Loading Placeholder ========== */
+.skeleton-container {
+  display: flex;
+  padding: 0 16rpx;
+  gap: 16rpx;
+}
+
+.skeleton-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.skeleton-card {
+  background: #16213e;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.skeleton-image {
+  width: 100%;
+  background: linear-gradient(
+    110deg,
+    #16213e 8%,
+    #1e2d4a 18%,
+    #16213e 33%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+.skeleton-info {
+  padding: 20rpx;
+}
+
+.skeleton-line {
+  height: 24rpx;
+  border-radius: 12rpx;
+  background: linear-gradient(
+    110deg,
+    #1e2d4a 8%,
+    #253650 18%,
+    #1e2d4a 33%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+  margin-bottom: 12rpx;
+}
+
+.skeleton-line:last-child {
+  width: 60%;
+  margin-bottom: 0;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ========== Subtle glow effect on the page ========== */
+.container::before {
+  content: '';
+  position: fixed;
+  top: -200rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600rpx;
+  height: 600rpx;
+  background: radial-gradient(
+    circle,
+    rgba(233, 69, 96, 0.06) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}

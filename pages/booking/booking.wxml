@@ -1,0 +1,273 @@
+<!--
+  booking.wxml - Booking confirmation page
+  Allows user to review photographer info, fill contact details,
+  describe shooting requirements, and confirm the booking.
+-->
+<view class="booking-page">
+
+  <!-- Loading mask while data is being fetched -->
+  <view class="loading-mask" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+  </view>
+
+  <!-- Scrollable content area (leaves room for bottom bar) -->
+  <scroll-view
+    class="booking-scroll"
+    scroll-y="{{true}}"
+    enhanced="{{true}}"
+    show-scrollbar="{{false}}"
+  >
+    <view class="booking-content">
+
+      <!-- ============================================================
+           Section 1: Photographer Info Card (compact)
+           ============================================================ -->
+      <view class="section-card photographer-card" wx:if="{{photographer}}">
+        <view class="photographer-row">
+          <image
+            class="photographer-avatar"
+            src="{{photographer.avatar}}"
+            mode="aspectFill"
+          />
+          <view class="photographer-info">
+            <view class="photographer-name-row">
+              <text class="photographer-name">{{photographer.name}}</text>
+              <view class="photographer-city-tag" wx:if="{{photographer.city}}">
+                <text class="city-tag-text">{{photographer.city}}</text>
+              </view>
+            </view>
+            <view class="photographer-rating-row">
+              <text class="rating-star">&#x2605;</text>
+              <text class="rating-value">{{photographer.rating}}</text>
+              <text class="rating-divider">|</text>
+              <text class="order-count">{{photographer.orderCount}}单</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- ============================================================
+           Section 2: Booking Details Card
+           ============================================================ -->
+      <view class="section-card details-card">
+        <view class="section-title">
+          <text class="title-icon">&#x1F4C5;</text>
+          <text class="title-text">预约详情</text>
+        </view>
+
+        <!-- Date row -->
+        <view class="detail-row">
+          <text class="detail-label">预约日期</text>
+          <view class="detail-value-wrap">
+            <text class="detail-value">{{displayDate}}</text>
+            <text class="detail-weekday">{{weekDay}}</text>
+          </view>
+        </view>
+
+        <view class="detail-divider"></view>
+
+        <!-- Time slot row -->
+        <view class="detail-row">
+          <text class="detail-label">预约时段</text>
+          <text class="detail-value">{{time}}</text>
+        </view>
+
+        <view class="detail-divider"></view>
+
+        <!-- Service price row -->
+        <view class="detail-row">
+          <text class="detail-label">服务价格</text>
+          <view class="detail-price-wrap">
+            <text class="detail-price-symbol">&#xA5;</text>
+            <text class="detail-price-value">{{displayPrice}}</text>
+            <text class="detail-price-unit">/组</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- ============================================================
+           Section 3: Your Info (Form)
+           ============================================================ -->
+      <view class="section-card form-card">
+        <view class="section-title">
+          <text class="title-icon">&#x270D;</text>
+          <text class="title-text">您的信息</text>
+        </view>
+
+        <!-- Contact name -->
+        <view class="form-group">
+          <view class="form-label-row">
+            <text class="form-label">联系人</text>
+            <text class="form-required">*</text>
+          </view>
+          <view class="form-input-wrap">
+            <input
+              class="form-input"
+              type="text"
+              maxlength="20"
+              placeholder="请输入联系人姓名"
+              placeholder-class="form-placeholder"
+              value="{{contactName}}"
+              bindinput="onContactNameInput"
+            />
+          </view>
+        </view>
+
+        <!-- Contact phone -->
+        <view class="form-group">
+          <view class="form-label-row">
+            <text class="form-label">联系电话</text>
+            <text class="form-required">*</text>
+          </view>
+          <view class="form-input-wrap">
+            <input
+              class="form-input"
+              type="number"
+              maxlength="11"
+              placeholder="请输入联系电话"
+              placeholder-class="form-placeholder"
+              value="{{contactPhone}}"
+              bindinput="onContactPhoneInput"
+            />
+          </view>
+        </view>
+
+        <!-- Shooting requirements -->
+        <view class="form-group">
+          <view class="form-label-row">
+            <text class="form-label">拍摄需求</text>
+            <text class="form-optional">(选填)</text>
+          </view>
+          <view class="form-textarea-wrap">
+            <textarea
+              class="form-textarea"
+              maxlength="500"
+              placeholder="请描述您的拍摄需求，如：Cosplay角色、场景偏好、服装道具情况、期望风格等"
+              placeholder-class="form-placeholder"
+              value="{{requirements}}"
+              bindinput="onRequirementsInput"
+              auto-height="{{false}}"
+            />
+            <text class="textarea-counter">{{requirements.length}}/500</text>
+          </view>
+        </view>
+
+        <!-- Reference images upload -->
+        <view class="form-group">
+          <view class="form-label-row">
+            <text class="form-label">参考图片</text>
+            <text class="form-optional">(选填，最多3张)</text>
+          </view>
+          <view class="image-upload-area">
+            <!-- Uploaded image previews -->
+            <view
+              class="upload-image-item"
+              wx:for="{{referenceImages}}"
+              wx:key="index"
+            >
+              <image
+                class="upload-preview"
+                src="{{item}}"
+                mode="aspectFill"
+                bindtap="onPreviewImage"
+                data-index="{{index}}"
+              />
+              <view
+                class="upload-remove-btn"
+                catchtap="onRemoveImage"
+                data-index="{{index}}"
+              >
+                <text class="remove-icon">&#x2715;</text>
+              </view>
+            </view>
+            <!-- Add button (shown when less than 3 images) -->
+            <view
+              class="upload-add-btn"
+              wx:if="{{referenceImages.length < 3}}"
+              bindtap="onChooseImage"
+            >
+              <text class="add-icon">+</text>
+              <text class="add-text">添加图片</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- ============================================================
+           Section 4: Booking Notes / Rules
+           ============================================================ -->
+      <view class="section-card notes-card">
+        <view class="section-title">
+          <text class="title-icon">&#x1F4CB;</text>
+          <text class="title-text">预约须知</text>
+        </view>
+        <view class="notes-list">
+          <view class="note-item">
+            <view class="note-dot"></view>
+            <text class="note-text">请提前24小时预约</text>
+          </view>
+          <view class="note-item">
+            <view class="note-dot"></view>
+            <text class="note-text">取消预约请提前12小时</text>
+          </view>
+          <view class="note-item">
+            <view class="note-dot"></view>
+            <text class="note-text">迟到超过30分钟视为自动取消</text>
+          </view>
+          <view class="note-item">
+            <view class="note-dot"></view>
+            <text class="note-text">如遇特殊天气等不可抗力因素，可协商改期</text>
+          </view>
+          <view class="note-item">
+            <view class="note-dot"></view>
+            <text class="note-text">拍摄完成后，精修照片将在7个工作日内交付</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- ============================================================
+           Section 5: Price Summary
+           ============================================================ -->
+      <view class="section-card summary-card">
+        <view class="summary-row">
+          <text class="summary-label">服务费用</text>
+          <text class="summary-value">&#xA5;{{displayPrice}}</text>
+        </view>
+        <view class="summary-divider"></view>
+        <view class="summary-row summary-total-row">
+          <text class="summary-total-label">合计</text>
+          <view class="summary-total-value-wrap">
+            <text class="summary-total-symbol">&#xA5;</text>
+            <text class="summary-total-value">{{displayPrice}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- Spacer to prevent bottom bar overlap -->
+      <view class="bottom-spacer"></view>
+
+    </view>
+  </scroll-view>
+
+  <!-- ============================================================
+       Section 6: Bottom Fixed Action Bar
+       ============================================================ -->
+  <view class="bottom-bar">
+    <view class="bottom-bar-inner">
+      <view class="bottom-price-section">
+        <text class="bottom-price-label">合计：</text>
+        <text class="bottom-price-symbol">&#xA5;</text>
+        <text class="bottom-price-value">{{displayPrice}}</text>
+      </view>
+      <button
+        class="confirm-btn {{isSubmitting ? 'confirm-btn-loading' : ''}}"
+        bindtap="onConfirmBooking"
+        disabled="{{isSubmitting}}"
+      >
+        <view class="btn-loading-spinner" wx:if="{{isSubmitting}}"></view>
+        <text class="confirm-btn-text">确认预约</text>
+      </button>
+    </view>
+  </view>
+
+</view>

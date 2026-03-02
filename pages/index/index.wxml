@@ -1,0 +1,172 @@
+<!--
+  pages/index/index.wxml
+  Home / Discovery Feed Page for 拼好摄
+  Displays a waterfall (masonry) layout of cosplay photos with search, category tabs,
+  pull-to-refresh, and infinite scroll loading.
+-->
+
+<view class="container">
+
+  <!-- ========== Top Search Bar ========== -->
+  <view class="search-bar">
+    <view class="search-input-wrap" bindtap="onSearchTap">
+      <text class="search-icon">&#x1F50D;</text>
+      <input
+        class="search-input"
+        type="text"
+        placeholder="搜索Coser、摄影师、角色..."
+        placeholder-class="search-placeholder"
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearchConfirm"
+        confirm-type="search"
+      />
+    </view>
+    <view class="filter-btn" bindtap="onFilterTap">
+      <text class="filter-icon">&#x2630;</text>
+    </view>
+  </view>
+
+  <!-- ========== Category Tabs ========== -->
+  <scroll-view
+    class="category-tabs"
+    scroll-x="{{true}}"
+    enhanced="{{true}}"
+    show-scrollbar="{{false}}"
+    scroll-into-view="tab-{{activeCategory}}"
+    scroll-with-animation="{{true}}"
+  >
+    <view class="tabs-inner">
+      <view
+        wx:for="{{categories}}"
+        wx:key="id"
+        id="tab-{{item.id}}"
+        class="tab-item {{activeCategory === item.id ? 'tab-active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onCategoryTap"
+      >
+        <text class="tab-text">{{item.name}}</text>
+        <view class="tab-indicator" wx:if="{{activeCategory === item.id}}"></view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- ========== Waterfall / Masonry Grid ========== -->
+  <view class="waterfall-container" wx:if="{{leftColumn.length > 0 || rightColumn.length > 0}}">
+
+    <!-- Left column -->
+    <view class="waterfall-column">
+      <view
+        wx:for="{{leftColumn}}"
+        wx:key="id"
+        class="photo-card"
+        data-id="{{item.id}}"
+        data-index="{{index}}"
+        hover-class="photo-card--active"
+        hover-stay-time="150"
+        bindtap="onPhotoTap"
+      >
+        <!-- Photo image with aspect ratio preservation -->
+        <view class="card-image-wrap" style="padding-bottom: {{item.aspectRatio}}%;">
+          <image
+            class="card-image"
+            src="{{item.url}}"
+            mode="widthFix"
+            lazy-load="{{true}}"
+            binderror="onImageError"
+            data-id="{{item.id}}"
+            data-col="left"
+            data-index="{{index}}"
+          />
+        </view>
+
+        <!-- Bottom gradient overlay with title -->
+        <view class="card-overlay">
+          <text class="card-title">{{item.title}}</text>
+        </view>
+
+        <!-- Author row -->
+        <view class="card-footer">
+          <view class="card-author">
+            <image class="author-avatar" src="{{item.authorAvatar}}" mode="aspectFill" />
+            <text class="author-name">{{item.author}}</text>
+          </view>
+          <view class="card-likes" catchtap="onLikeTap" data-id="{{item.id}}">
+            <text class="like-icon {{item.liked ? 'liked' : ''}}">&#x2665;</text>
+            <text class="like-count">{{item.likesText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Right column -->
+    <view class="waterfall-column">
+      <view
+        wx:for="{{rightColumn}}"
+        wx:key="id"
+        class="photo-card"
+        data-id="{{item.id}}"
+        data-index="{{index}}"
+        hover-class="photo-card--active"
+        hover-stay-time="150"
+        bindtap="onPhotoTap"
+      >
+        <!-- Photo image with aspect ratio preservation -->
+        <view class="card-image-wrap" style="padding-bottom: {{item.aspectRatio}}%;">
+          <image
+            class="card-image"
+            src="{{item.url}}"
+            mode="widthFix"
+            lazy-load="{{true}}"
+            binderror="onImageError"
+            data-id="{{item.id}}"
+            data-col="right"
+            data-index="{{index}}"
+          />
+        </view>
+
+        <!-- Bottom gradient overlay with title -->
+        <view class="card-overlay">
+          <text class="card-title">{{item.title}}</text>
+        </view>
+
+        <!-- Author row -->
+        <view class="card-footer">
+          <view class="card-author">
+            <image class="author-avatar" src="{{item.authorAvatar}}" mode="aspectFill" />
+            <text class="author-name">{{item.author}}</text>
+          </view>
+          <view class="card-likes" catchtap="onLikeTap" data-id="{{item.id}}">
+            <text class="like-icon {{item.liked ? 'liked' : ''}}">&#x2665;</text>
+            <text class="like-count">{{item.likesText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== Empty State ========== -->
+  <view class="empty-state" wx:if="{{!loading && leftColumn.length === 0 && rightColumn.length === 0}}">
+    <text class="empty-icon">&#x1F4F7;</text>
+    <text class="empty-text">暂无相关作品</text>
+    <text class="empty-hint">换个分类看看吧~</text>
+  </view>
+
+  <!-- ========== Loading More Indicator ========== -->
+  <view class="load-more" wx:if="{{loadingMore}}">
+    <view class="loading-dot-group">
+      <view class="loading-dot"></view>
+      <view class="loading-dot"></view>
+      <view class="loading-dot"></view>
+    </view>
+    <text class="load-more-text">正在加载更多...</text>
+  </view>
+
+  <!-- ========== No More Data Indicator ========== -->
+  <view class="no-more" wx:if="{{noMore && !loadingMore && leftColumn.length > 0}}">
+    <view class="no-more-line"></view>
+    <text class="no-more-text">已经到底啦</text>
+    <view class="no-more-line"></view>
+  </view>
+
+</view>

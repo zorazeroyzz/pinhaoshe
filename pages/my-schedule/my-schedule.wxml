@@ -1,0 +1,207 @@
+<!--
+  my-schedule.wxml
+  Schedule management page for photographers.
+  Allows setting available time slots on a per-day calendar view.
+-->
+<view class="page-container">
+
+  <!-- ==================== Calendar Section ==================== -->
+  <view class="calendar-section">
+
+    <!-- Month/year navigation header -->
+    <view class="calendar-header">
+      <view class="nav-arrow" bindtap="onPrevMonth">
+        <text class="arrow-icon">&lt;</text>
+      </view>
+      <text class="calendar-title">{{currentYear}}年{{currentMonth}}月</text>
+      <view class="nav-arrow" bindtap="onNextMonth">
+        <text class="arrow-icon">&gt;</text>
+      </view>
+    </view>
+
+    <!-- Weekday labels row -->
+    <view class="weekday-row">
+      <view class="weekday-cell" wx:for="{{weekDays}}" wx:key="*this">
+        <text class="weekday-text">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- Calendar day grid -->
+    <view class="calendar-grid">
+      <view
+        class="day-cell {{item.isEmpty ? 'empty' : ''}} {{item.isToday ? 'today' : ''}} {{item.isSelected ? 'selected' : ''}} {{item.isPast ? 'past' : ''}}"
+        wx:for="{{calendarDays}}"
+        wx:key="index"
+        bindtap="onSelectDay"
+        data-day="{{item}}"
+      >
+        <text class="day-number" wx:if="{{!item.isEmpty}}">{{item.day}}</text>
+        <!-- Dot indicator for days that have available slots -->
+        <view class="slot-dot" wx:if="{{item.hasSlots && !item.isEmpty}}"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== Time Slots Section ==================== -->
+  <view class="slots-section" wx:if="{{selectedDate}}">
+
+    <!-- Section header showing selected date info -->
+    <view class="slots-header">
+      <text class="slots-title">{{selectedMonth}}月{{selectedDay}}日 {{selectedWeekDay}} 的时间安排</text>
+    </view>
+
+    <!-- Empty state when no slots exist for this day -->
+    <view class="empty-slots" wx:if="{{daySlots.length === 0}}">
+      <text class="empty-icon">📅</text>
+      <text class="empty-text">暂无时间安排</text>
+      <text class="empty-sub">点击下方按钮添加可预约时段</text>
+    </view>
+
+    <!-- List of time slots for the selected day -->
+    <view class="slot-list" wx:if="{{daySlots.length > 0}}">
+      <view class="slot-card" wx:for="{{daySlots}}" wx:key="id">
+        <view class="slot-info">
+          <view class="slot-time-row">
+            <text class="slot-time">{{item.startTime}} - {{item.endTime}}</text>
+            <text class="slot-price">¥{{item.price}}</text>
+          </view>
+          <view class="slot-meta-row">
+            <!-- Status badge: available (green) or booked (orange) -->
+            <view class="status-badge {{item.status === 'available' ? 'status-available' : 'status-booked'}}">
+              <text class="status-text">{{item.status === 'available' ? '可预约' : '已预约'}}</text>
+            </view>
+            <text class="booked-user" wx:if="{{item.status === 'booked' && item.bookedBy}}">
+              预约人: {{item.bookedBy}}
+            </text>
+          </view>
+        </view>
+        <!-- Delete button, only shown for available (unbooked) slots -->
+        <view
+          class="delete-btn"
+          wx:if="{{item.status === 'available'}}"
+          bindtap="onDeleteSlot"
+          data-id="{{item.id}}"
+          data-index="{{index}}"
+        >
+          <text class="delete-icon">🗑</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Add time slot button -->
+    <view class="add-slot-btn" bindtap="onShowAddModal">
+      <text class="add-icon">+</text>
+      <text class="add-text">添加时段</text>
+    </view>
+  </view>
+
+  <!-- ==================== Tips Card ==================== -->
+  <view class="tips-card">
+    <view class="tips-header">
+      <text class="tips-icon">💡</text>
+      <text class="tips-title">设置须知</text>
+    </view>
+    <view class="tips-list">
+      <view class="tip-item">
+        <text class="tip-bullet">•</text>
+        <text class="tip-text">每个时段至少设置1小时，建议预留充足拍摄时间</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-bullet">•</text>
+        <text class="tip-text">已被预约的时段无法删除，如需取消请联系客服</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-bullet">•</text>
+        <text class="tip-text">建议提前3天以上设置可预约时段，方便客户浏览</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-bullet">•</text>
+        <text class="tip-text">同一天内时段不可重叠，系统将自动检测冲突</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-bullet">•</text>
+        <text class="tip-text">价格设置后可在时段详情中修改，已预约时段价格不可更改</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Bottom safe-area spacer -->
+  <view class="bottom-spacer"></view>
+
+  <!-- ==================== Add Time Slot Modal ==================== -->
+  <view class="modal-overlay" wx:if="{{showAddModal}}" bindtap="onHideAddModal">
+    <view class="modal-content" catchtap="preventBubble">
+      <view class="modal-header">
+        <text class="modal-title">添加时段</text>
+        <text class="modal-date">{{selectedMonth}}月{{selectedDay}}日 {{selectedWeekDay}}</text>
+      </view>
+
+      <view class="modal-body">
+        <!-- Start time picker -->
+        <view class="form-group">
+          <text class="form-label">开始时间</text>
+          <picker
+            mode="time"
+            value="{{newSlot.startTime}}"
+            start="06:00"
+            end="23:00"
+            bindchange="onStartTimeChange"
+          >
+            <view class="time-picker">
+              <text class="time-value {{newSlot.startTime ? '' : 'placeholder'}}">
+                {{newSlot.startTime || '请选择开始时间'}}
+              </text>
+              <text class="picker-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+
+        <!-- End time picker -->
+        <view class="form-group">
+          <text class="form-label">结束时间</text>
+          <picker
+            mode="time"
+            value="{{newSlot.endTime}}"
+            start="07:00"
+            end="23:59"
+            bindchange="onEndTimeChange"
+          >
+            <view class="time-picker">
+              <text class="time-value {{newSlot.endTime ? '' : 'placeholder'}}">
+                {{newSlot.endTime || '请选择结束时间'}}
+              </text>
+              <text class="picker-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+
+        <!-- Price input -->
+        <view class="form-group">
+          <text class="form-label">价格 (元)</text>
+          <view class="price-input-wrap">
+            <text class="price-prefix">¥</text>
+            <input
+              class="price-input"
+              type="digit"
+              placeholder="请输入价格"
+              placeholder-class="input-placeholder"
+              value="{{newSlot.price}}"
+              bindinput="onPriceInput"
+            />
+          </view>
+        </view>
+      </view>
+
+      <!-- Modal action buttons -->
+      <view class="modal-footer">
+        <view class="modal-btn cancel-btn" bindtap="onHideAddModal">
+          <text>取消</text>
+        </view>
+        <view class="modal-btn confirm-btn" bindtap="onConfirmAdd">
+          <text>确认添加</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+</view>

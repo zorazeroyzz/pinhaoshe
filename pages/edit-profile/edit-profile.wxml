@@ -1,0 +1,201 @@
+<!--
+  Edit Profile Page
+  "拼好摄" WeChat Mini Program
+  Allows users to update their avatar, nickname, city,
+  bio, and skill tags. Phone and role are read-only.
+-->
+<view class="page-container">
+  <view class="page-content">
+
+    <!-- ==================== Avatar Section ==================== -->
+    <view class="avatar-section" bindtap="onChangeAvatar">
+      <view class="avatar-container">
+        <image
+          class="avatar-image"
+          src="{{avatarUrl || '/images/default-avatar.png'}}"
+          mode="aspectFill"
+        />
+        <!-- Camera overlay icon -->
+        <view class="avatar-overlay">
+          <view class="camera-icon">
+            <view class="camera-body"></view>
+            <view class="camera-lens"></view>
+          </view>
+        </view>
+      </view>
+      <text class="avatar-hint">点击更换头像</text>
+    </view>
+
+    <!-- ==================== Form Fields ==================== -->
+
+    <!-- Nickname -->
+    <view class="form-card">
+      <view class="field-row">
+        <text class="field-label">昵称</text>
+        <input
+          class="field-input"
+          type="text"
+          placeholder="请输入昵称"
+          placeholder-class="field-placeholder"
+          value="{{nickname}}"
+          maxlength="20"
+          bindinput="onNicknameInput"
+        />
+      </view>
+
+      <view class="field-divider"></view>
+
+      <!-- Phone (read-only, masked) -->
+      <view class="field-row">
+        <text class="field-label">手机号</text>
+        <view class="field-readonly-wrapper">
+          <text class="field-readonly">{{maskedPhone}}</text>
+          <view class="lock-badge">
+            <text class="lock-icon-text">&#128274;</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="field-divider"></view>
+
+      <!-- Role (read-only) -->
+      <view class="field-row">
+        <text class="field-label">身份</text>
+        <view class="field-readonly-wrapper">
+          <view class="role-chip role-chip-{{userRole}}">
+            <text class="role-chip-text">{{roleLabel}}</text>
+          </view>
+          <view class="lock-badge">
+            <text class="lock-icon-text">&#128274;</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- City -->
+    <view class="form-card">
+      <view class="field-row">
+        <text class="field-label">城市</text>
+        <input
+          class="field-input"
+          type="text"
+          placeholder="请输入所在城市"
+          placeholder-class="field-placeholder"
+          value="{{city}}"
+          maxlength="20"
+          bindinput="onCityInput"
+        />
+      </view>
+    </view>
+
+    <!-- Bio / Personal Introduction -->
+    <view class="form-card">
+      <view class="field-col">
+        <view class="field-row-header">
+          <text class="field-label">个人简介</text>
+          <text class="char-count {{bioLength >= 200 ? 'char-count-limit' : ''}}">{{bioLength}}/200</text>
+        </view>
+        <textarea
+          class="field-textarea"
+          placeholder="介绍一下自己吧..."
+          placeholder-class="field-placeholder"
+          value="{{bio}}"
+          maxlength="200"
+          bindinput="onBioInput"
+          auto-height="{{false}}"
+          show-confirm-bar="{{false}}"
+        />
+      </view>
+    </view>
+
+    <!-- ==================== Skill Tags ==================== -->
+    <view class="form-card">
+      <view class="field-col">
+        <view class="field-row-header">
+          <text class="field-label">擅长标签</text>
+          <text class="tag-count">已选 {{selectedTags.length}} 个</text>
+        </view>
+
+        <!-- Selected tags -->
+        <view class="tags-selected" wx:if="{{selectedTags.length > 0}}">
+          <view
+            class="tag-pill tag-pill-filled"
+            wx:for="{{selectedTags}}"
+            wx:key="*this"
+            data-tag="{{item}}"
+            bindtap="onRemoveTag"
+          >
+            <text class="tag-pill-text">{{item}}</text>
+            <text class="tag-pill-remove">&#215;</text>
+          </view>
+        </view>
+        <view class="tags-empty-hint" wx:else>
+          <text class="tags-empty-text">请从下方选择擅长的标签</text>
+        </view>
+
+        <!-- Divider between selected and suggestions -->
+        <view class="tags-divider"></view>
+
+        <!-- Suggested tags (presets) -->
+        <view class="tags-suggestion-label">
+          <text class="suggestion-label-text">推荐标签</text>
+        </view>
+        <view class="tags-suggestions">
+          <view
+            class="tag-pill tag-pill-outline {{item.selected ? 'tag-pill-outline-selected' : ''}}"
+            wx:for="{{presetTags}}"
+            wx:key="name"
+            data-tag="{{item.name}}"
+            bindtap="onTogglePresetTag"
+          >
+            <text class="tag-pill-text">{{item.name}}</text>
+            <text class="tag-pill-add" wx:if="{{!item.selected}}">+</text>
+          </view>
+        </view>
+
+        <!-- Custom tag input -->
+        <view class="custom-tag-row">
+          <input
+            class="custom-tag-input"
+            type="text"
+            placeholder="自定义标签"
+            placeholder-class="field-placeholder"
+            value="{{customTagInput}}"
+            maxlength="10"
+            bindinput="onCustomTagInput"
+            bindconfirm="onAddCustomTag"
+          />
+          <view
+            class="custom-tag-btn {{customTagInput ? '' : 'custom-tag-btn-disabled'}}"
+            bindtap="onAddCustomTag"
+          >
+            <text class="custom-tag-btn-text">添加</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Bottom spacer for the fixed save button -->
+    <view class="bottom-spacer"></view>
+  </view>
+
+  <!-- ==================== Fixed Save Button ==================== -->
+  <view class="save-bar">
+    <view class="save-bar-inner">
+      <button
+        class="save-btn {{isSaving ? 'save-btn-disabled' : ''}}"
+        disabled="{{isSaving}}"
+        bindtap="onSave"
+        hover-class="save-btn-hover"
+      >
+        <text class="save-btn-text">{{isSaving ? '保存中...' : '保存资料'}}</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- Loading overlay -->
+  <view class="loading-mask" wx:if="{{isSaving}}">
+    <view class="loading-spinner"></view>
+  </view>
+
+</view>

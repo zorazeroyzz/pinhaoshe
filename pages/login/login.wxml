@@ -1,0 +1,206 @@
+<view class="login-page">
+
+  <!-- Animated gradient logo area -->
+  <view class="logo-section">
+    <view class="gradient-bg"></view>
+    <view class="logo-content">
+      <view class="logo-icon-wrapper">
+        <view class="logo-icon">
+          <text class="logo-camera-icon">&#x1F4F7;</text>
+        </view>
+        <view class="logo-ring logo-ring-1"></view>
+        <view class="logo-ring logo-ring-2"></view>
+      </view>
+      <text class="app-name">拼好摄</text>
+      <text class="app-slogan">二次元摄影，从这里开始</text>
+    </view>
+    <view class="logo-particles">
+      <view class="particle particle-1"></view>
+      <view class="particle particle-2"></view>
+      <view class="particle particle-3"></view>
+      <view class="particle particle-4"></view>
+      <view class="particle particle-5"></view>
+    </view>
+  </view>
+
+  <!-- Mode toggle tabs -->
+  <view class="mode-toggle">
+    <view
+      class="toggle-tab {{mode === 'login' ? 'active' : ''}}"
+      bindtap="switchMode"
+      data-mode="login"
+    >
+      <text class="toggle-text">登录</text>
+      <view class="toggle-indicator" wx:if="{{mode === 'login'}}"></view>
+    </view>
+    <view
+      class="toggle-tab {{mode === 'register' ? 'active' : ''}}"
+      bindtap="switchMode"
+      data-mode="register"
+    >
+      <text class="toggle-text">注册</text>
+      <view class="toggle-indicator" wx:if="{{mode === 'register'}}"></view>
+    </view>
+  </view>
+
+  <!-- Form card -->
+  <view class="form-card {{formVisible ? 'form-card-visible' : ''}}">
+
+    <!-- Phone number input -->
+    <view class="input-group">
+      <view class="input-label">手机号</view>
+      <view class="input-wrapper">
+        <text class="input-prefix">+86</text>
+        <view class="input-divider"></view>
+        <input
+          class="input-field"
+          type="number"
+          maxlength="11"
+          placeholder="请输入手机号"
+          placeholder-class="input-placeholder"
+          value="{{phone}}"
+          bindinput="onPhoneInput"
+        />
+        <view
+          class="clear-btn"
+          wx:if="{{phone.length > 0}}"
+          bindtap="clearPhone"
+        >
+          <text class="clear-icon">&#x2715;</text>
+        </view>
+      </view>
+      <view class="input-error" wx:if="{{phoneError}}">
+        <text class="error-text">{{phoneError}}</text>
+      </view>
+    </view>
+
+    <!-- Verification code input -->
+    <view class="input-group">
+      <view class="input-label">验证码</view>
+      <view class="input-wrapper code-wrapper">
+        <input
+          class="input-field code-input"
+          type="number"
+          maxlength="6"
+          placeholder="请输入验证码"
+          placeholder-class="input-placeholder"
+          value="{{verifyCode}}"
+          bindinput="onCodeInput"
+        />
+        <view
+          class="code-btn {{codeBtnDisabled ? 'code-btn-disabled' : ''}}"
+          bindtap="getVerifyCode"
+        >
+          <text class="code-btn-text">{{codeBtnText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Nickname input (register only) -->
+    <view class="input-group register-field {{mode === 'register' ? 'register-field-show' : ''}}">
+      <view class="input-label">昵称</view>
+      <view class="input-wrapper">
+        <input
+          class="input-field"
+          type="text"
+          maxlength="20"
+          placeholder="请输入昵称"
+          placeholder-class="input-placeholder"
+          value="{{nickname}}"
+          bindinput="onNicknameInput"
+        />
+      </view>
+    </view>
+
+    <!-- Role selection (register only) -->
+    <view class="input-group register-field {{mode === 'register' ? 'register-field-show' : ''}}">
+      <view class="input-label">选择身份</view>
+      <view class="role-selector">
+        <view
+          class="role-option {{selectedRole === 'photographer' ? 'role-active' : ''}}"
+          bindtap="selectRole"
+          data-role="photographer"
+        >
+          <view class="role-icon-wrap">
+            <text class="role-icon">&#x1F4F8;</text>
+          </view>
+          <text class="role-name">摄影师</text>
+          <text class="role-desc">拍摄二次元作品</text>
+          <view class="role-check" wx:if="{{selectedRole === 'photographer'}}">
+            <text class="check-icon">&#x2713;</text>
+          </view>
+        </view>
+        <view
+          class="role-option {{selectedRole === 'coser' ? 'role-active' : ''}}"
+          bindtap="selectRole"
+          data-role="coser"
+        >
+          <view class="role-icon-wrap">
+            <text class="role-icon">&#x2728;</text>
+          </view>
+          <text class="role-name">Coser</text>
+          <text class="role-desc">寻找优秀摄影师</text>
+          <view class="role-check" wx:if="{{selectedRole === 'coser'}}">
+            <text class="check-icon">&#x2713;</text>
+          </view>
+        </view>
+        <view
+          class="role-option {{selectedRole === 'user' ? 'role-active' : ''}}"
+          bindtap="selectRole"
+          data-role="user"
+        >
+          <view class="role-icon-wrap">
+            <text class="role-icon">&#x1F464;</text>
+          </view>
+          <text class="role-name">用户</text>
+          <text class="role-desc">浏览与约拍</text>
+          <view class="role-check" wx:if="{{selectedRole === 'user'}}">
+            <text class="check-icon">&#x2713;</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Submit button -->
+    <view class="submit-section">
+      <button
+        class="submit-btn {{isSubmitting ? 'submit-btn-loading' : ''}}"
+        bindtap="handleSubmit"
+        disabled="{{isSubmitting}}"
+      >
+        <view class="btn-loading" wx:if="{{isSubmitting}}"></view>
+        <text class="btn-text">{{mode === 'login' ? '登录' : '注册'}}</text>
+      </button>
+    </view>
+
+    <!-- Agreement notice -->
+    <view class="agreement">
+      <view
+        class="agreement-check {{agreedToTerms ? 'agreement-checked' : ''}}"
+        bindtap="toggleAgreement"
+      >
+        <text class="agreement-check-icon" wx:if="{{agreedToTerms}}">&#x2713;</text>
+      </view>
+      <text class="agreement-text">
+        {{mode === 'login' ? '登录' : '注册'}}即表示同意
+      </text>
+      <text class="agreement-link" bindtap="viewTerms">《用户协议》</text>
+      <text class="agreement-text">和</text>
+      <text class="agreement-link" bindtap="viewPrivacy">《隐私政策》</text>
+    </view>
+  </view>
+
+  <!-- Bottom hint -->
+  <view class="bottom-hint">
+    <text class="hint-text" wx:if="{{mode === 'login'}}">
+      还没有账号？
+    </text>
+    <text class="hint-text" wx:else>
+      已有账号？
+    </text>
+    <text class="hint-link" bindtap="switchModeFromHint">
+      {{mode === 'login' ? '立即注册' : '去登录'}}
+    </text>
+  </view>
+
+</view>

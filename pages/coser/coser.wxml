@@ -1,0 +1,145 @@
+<!--
+  pages/coser/coser.wxml
+  Coser Listing Page for 拼好摄
+  Displays a searchable, filterable grid of Cosers with tag-based category tabs.
+  Each card shows the coser's cover image, avatar, name, tags, and follower count.
+  Tapping a card navigates to the coser detail page.
+-->
+
+<view class="container">
+
+  <!-- ========== Search Bar ========== -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <text class="search-icon">&#x1F50D;</text>
+      <input
+        class="search-input"
+        type="text"
+        placeholder="搜索Coser名称、标签..."
+        placeholder-class="search-placeholder"
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearchConfirm"
+        confirm-type="search"
+      />
+      <!-- Clear button shown when there is text in the search field -->
+      <view
+        class="search-clear"
+        wx:if="{{searchKeyword.length > 0}}"
+        catchtap="onClearSearch"
+      >
+        <text class="clear-icon">&#x2715;</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== Filter Category Tabs ========== -->
+  <scroll-view
+    class="filter-tabs"
+    scroll-x="{{true}}"
+    enhanced="{{true}}"
+    show-scrollbar="{{false}}"
+    scroll-into-view="filter-{{activeFilter}}"
+    scroll-with-animation="{{true}}"
+  >
+    <view class="tabs-inner">
+      <view
+        wx:for="{{filterTabs}}"
+        wx:key="id"
+        id="filter-{{item.id}}"
+        class="tab-item {{activeFilter === item.id ? 'tab-active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onFilterTap"
+      >
+        <text class="tab-text">{{item.name}}</text>
+        <view class="tab-indicator" wx:if="{{activeFilter === item.id}}"></view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- ========== Result Count ========== -->
+  <view class="result-summary" wx:if="{{!loading && filteredCosers.length > 0}}">
+    <text class="result-count">
+      共 <text class="count-highlight">{{filteredCosers.length}}</text> 位Coser
+    </text>
+  </view>
+
+  <!-- ========== Coser Grid (2 columns) ========== -->
+  <view class="coser-grid" wx:if="{{filteredCosers.length > 0}}">
+    <view
+      wx:for="{{filteredCosers}}"
+      wx:key="id"
+      class="coser-card"
+      data-id="{{item.id}}"
+      hover-class="coser-card--active"
+      hover-stay-time="150"
+      bindtap="onCoserTap"
+    >
+      <!-- Cover Image Container (3:4 aspect ratio) -->
+      <view class="card-image-container">
+        <image
+          class="card-cover"
+          src="{{item.cover}}"
+          mode="aspectFill"
+          lazy-load="{{true}}"
+          binderror="onImageError"
+          data-id="{{item.id}}"
+        />
+
+        <!-- Tags overlay on top of the image -->
+        <view class="card-tags" wx:if="{{item.tags.length > 0}}">
+          <text
+            wx:for="{{item.tags}}"
+            wx:for-item="tag"
+            wx:for-index="tagIdx"
+            wx:key="tagIdx"
+            class="card-tag"
+            wx:if="{{tagIdx < 3}}"
+          >{{tag}}</text>
+        </view>
+
+        <!-- City badge top-right -->
+        <view class="city-badge">
+          <text class="city-text">{{item.city}}</text>
+        </view>
+
+        <!-- Bottom gradient overlay with avatar + name + followers -->
+        <view class="card-gradient-overlay">
+          <view class="overlay-left">
+            <image
+              class="coser-avatar"
+              src="{{item.avatar}}"
+              mode="aspectFill"
+            />
+            <text class="coser-name">{{item.name}}</text>
+          </view>
+          <view class="overlay-right">
+            <text class="follower-icon">&#x2764;</text>
+            <text class="follower-count">{{item.followersText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== Empty State ========== -->
+  <view class="empty-state" wx:if="{{!loading && filteredCosers.length === 0}}">
+    <text class="empty-icon">&#x1F3AD;</text>
+    <text class="empty-text">未找到相关Coser</text>
+    <text class="empty-hint">换个关键词或分类试试吧~</text>
+  </view>
+
+  <!-- ========== Loading Skeleton ========== -->
+  <view class="coser-grid" wx:if="{{loading}}">
+    <view class="coser-card skeleton-card" wx:for="{{[1,2,3,4]}}" wx:key="*this">
+      <view class="card-image-container skeleton-shimmer">
+        <view class="skeleton-avatar"></view>
+        <view class="skeleton-name"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== Bottom Safe Area Spacer ========== -->
+  <view class="bottom-spacer"></view>
+
+</view>
